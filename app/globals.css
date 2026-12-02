@@ -94,7 +94,6 @@ body {
   .section {
     @apply container min-w-xs mx-auto px-4;
   }
-
   .link {
     @apply transition-colors duration-300;
     color: var(--color-ruby);

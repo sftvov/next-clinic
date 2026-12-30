@@ -1,6 +1,7 @@
 import Breadcrumbs from '@/layouts/Breadcrumbs';
 import DoctorProfile from '@/views/DoctorProfile';
 import PriceList from '@/views/PriceList';
+import { notFound } from 'next/navigation';
 import {
   getDoctorBySlug,
   getDoctorSlugs,
@@ -13,13 +14,38 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const doctor = getDoctorBySlug(slug);
+
+  if (!doctor) {
+    return { title: 'Врач не найден' };
+  }
+
+  const description = [
+    doctor.specialties,
+    doctor.career_start_year ? `Стаж с ${doctor.career_start_year} года` : null,
+  ]
+    .filter(Boolean)
+    .join('. ');
+
+  return {
+    title: doctor.name,
+    description: description || undefined,
+    openGraph: {
+      title: doctor.name,
+      description: description || undefined,
+    },
+  };
+}
+
 export default async function DoctorPage({ params }) {
   const { slug } = await params;
 
   const doctor = getDoctorBySlug(slug);
 
   if (!doctor) {
-    return <div>Врач не найден</div>;
+    notFound();
   }
 
   const prices = getDoctorPrices(doctor.id);

@@ -1,6 +1,7 @@
 import Breadcrumbs from '@/layouts/Breadcrumbs';
 import ServiceProfile from '@/views/ServiceProfile';
 import PriceList from '@/views/PriceList';
+import { notFound } from 'next/navigation';
 import {
   getServiceBySlug,
   getServiceSlugs,
@@ -13,13 +14,31 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return { title: 'Услуга не найдена' };
+  }
+
+  return {
+    title: service.name,
+    description: service.description || undefined,
+    openGraph: {
+      title: service.name,
+      description: service.description || undefined,
+    },
+  };
+}
+
 export default async function ServicePage({ params }) {
   const { slug } = await params;
 
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return <div>Услуга не найдена</div>;
+    notFound();
   }
 
   const prices = getServicePrices(service.id);

@@ -30,6 +30,16 @@
   (`app/doctors/actions/getDoctors.js`, `app/services/actions/getServices.js`) и
   `app/sql-test/page.js` больше не открывают/закрывают БД и не дублируют «большой» SQL.
   `npm run build` собирает все 86 страниц, `npm run lint` — без ошибок.
+- **Добавлены метаданные и SEO-основа.** В `app/layout.js` появился `export const metadata`
+  (`metadataBase`, `title` с шаблоном, `description`, `openGraph`, `locale: ru_RU`), база URL
+  берётся из `NEXT_PUBLIC_SITE_URL` с фолбэком на `http://localhost:3000`. Метаданные добавлены
+  на страницы списков (`app/services/page.js`, `app/doctors/page.js`, `app/search/page.js`) и через
+  `generateMetadata` — в профили врача и услуги (`title`, `description`, `openGraph`).
+- **Добавлены not-found, error и loading UI, починены 404-статусы.** Появились
+  `app/not-found.js` (вёрстанная страница 404), `app/error.js` (error boundary с кнопкой повтора)
+  и `app/loading.js`. В `app/services/[slug]/page.js` и `app/doctors/[slug]/page.js` вместо голого
+  `<div>… не найдена</div>` теперь вызывается `notFound()` из `next/navigation` — несуществующий
+  slug отдаёт честный HTTP-статус 404 с общей вёрсткой.
 
 ## 🔴 Критичные проблемы (ломают работу прямо сейчас)
 
@@ -50,19 +60,18 @@
 На Vercel (бессерверная среда) нативный модуль и файловая БД работают плохо, а страницы
 становятся статикой — новые записи в БД не появятся без ребилда.
 
-**4. Нет валидации, обработки ошибок, loading/error UI**
+**4. Нет валидации входных данных**
 
-Нет `error.js`, `loading.js`, `not-found.js`. Несуществующий slug возвращает голый
-`<div>Услуга не найдена</div>` без вёрстки (`app/services/[slug]/page.js`).
-Не нужен HTTP-статус 404 — сейчас это 200.
+Не валидируются параметры запросов (`searchParams`, пагинация, `q`) и данные перед записью
+в БД. `error.js`/`loading.js`/`not-found.js` и корректные 404-статусы уже добавлены (см. «Выполнено»),
+осталось закрыть валидацию и содержательную обработку ошибок на уровне данных.
 
 ## 🟡 SEO и качество
 
-**5. Нет никаких метаданных.**
+**5. Нет `sitemap`, `robots` и canonical.**
 
-В `app/layout.js` отсутствует `export const metadata` (title, description, openGraph).
-Для клиники это критично. Нет `metadata` в страницах-профилях (врач/услуга),
-нет `sitemap.js`, `robots.js`, canonical.
+Базовые `metadata` (title/description/openGraph) уже добавлены (см. «Выполнено»), но всё ещё
+нет `app/sitemap.js`, `app/robots.js` и canonical-ссылок на страницах-профилях.
 
 **6. Производительность картинок.**
 
@@ -95,6 +104,5 @@
 
 ## Приоритеты, что чинить первым
 
-1. Добавить `metadata`, `not-found`, `error`, 404-статусы.
-2. Починить CSS view-transitions и опечатку `cursor-pointer`.
-3. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).
+1. Починить CSS view-transitions и опечатку `cursor-pointer`.
+2. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).

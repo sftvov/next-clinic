@@ -3,6 +3,11 @@ import ServiceCard from '@/components/ServiceCard';
 import { searchDoctors } from '@/lib/repositories/doctors';
 import { searchServices } from '@/lib/repositories/services';
 
+export const metadata = {
+  title: 'Поиск',
+  description: 'Поиск врачей и услуг клиники.',
+};
+
 export default async function SearchPage({ searchParams }) {
   // Если searchParams нет — используем пустой объект
   const params = await searchParams || {};

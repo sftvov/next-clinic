@@ -10,13 +10,13 @@ export default function BreadcrumbsItems({ items, className = '' }) {
         return (
           <li key={index} className="flex items-center gap-2">
             {isLast ? (
-              <span className="text-gray-600 font-medium">{item.label}</span>
+              <span className="text-muted font-medium">{item.label}</span>
             ) : (
               <Link href={item.href} className="text-ruby hover:text-burgundy transition-colors">
                 {item.label}
               </Link>
             )}
-            {!isLast && <span className="text-gray-400">/</span>}
+            {!isLast && <span className="text-faint">/</span>}
           </li>
         );
       })}

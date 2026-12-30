@@ -5,10 +5,15 @@
 
   --color-ruby: #b22234;
   --color-burgundy: #7a1c2e;
-  --color-navy: #1a1a3a;
   --color-indigo: #2d2d6b;
   --color-cream: #faf8f5;
   --color-dark: #1e1e2a;
+
+  /* Семантические цвета: роли вместо «серых» оттенков Tailwind */
+  --color-muted: #4b5563; /* вторичный текст */
+  --color-faint: #9ca3af; /* разделители, самый бледный текст */
+  --color-surface: #f9fafb; /* приглушённая поверхность */
+  --color-line: #e5e7eb; /* границы */
 }
 
 :root {

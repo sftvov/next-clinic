@@ -12,10 +12,10 @@ export default function Header() {
 
         {/* Навигация */}
         <nav className="flex items-center gap-4 md:gap-6">
-          <Link href="/doctors" className="duration-300 text-gray-600 hover:text-ruby p2">
+          <Link href="/doctors" className="duration-300 text-muted hover:text-ruby p2">
             Врачи
           </Link>
-          <Link href="/services" className="duration-300 text-gray-600 hover:text-ruby p2">
+          <Link href="/services" className="duration-300 text-muted hover:text-ruby p2">
             Услуги
           </Link>
         </nav>

@@ -11,26 +11,26 @@ export default function DoctorProfile({ doctor }) {
               {doctor.name}
             </h1>
 
-            <p className="text-gray-600 p1">
+            <p className="text-muted p1">
               {doctor.specialties || 'Специальность не указана'}
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
-            <p className="text-gray-600 p1">
+            <p className="text-muted p1">
               <strong className="text-indigo">Стаж:</strong> с {doctor.career_start_year} года
             </p>
             {doctor.price_from && (
-              <p className="text-gray-600 p1">
+              <p className="text-muted p1">
                 <strong className="text-indigo">Цена:</strong> от {doctor.price_from.toLocaleString()} ₽
               </p>
             )}
           </div>
 
           {doctor.description && (
-            <div className="bg-gray-50 rounded-xl p-6">
+            <div className="bg-surface rounded-xl p-6">
               <h3 className="text-xl font-semibold mb-3">О враче</h3>
-              <p className="text-gray-700 leading-relaxed">{doctor.description}</p>
+              <p className="text-muted leading-relaxed">{doctor.description}</p>
             </div>
           )}
         </div>

@@ -8,8 +8,7 @@
 
 Приложение на **Next.js 16 (App Router, Turbopack)** и **React 19** с серверными компонентами.
 Данные хранятся в **SQLite** (драйвер `better-sqlite3`, синхронный). Вёрстка — **Tailwind CSS v4**,
-изображения выводятся через `next/image`. Переходы между страницами — обычная навигация Next.js,
-View Transitions API не используется.
+изображения выводятся через `next/image`. Переходы между страницами — обычная навигация Next.js.
 
 Это незаконченное приложение клиники: каталог врачей и медицинских услуг, прайс-листы,
 поиск и SEO-страницы профилей.
@@ -181,7 +180,9 @@ dev.db                   SQLite-база (коммитится, данные т�
   Начальные данные и общее количество приходят из серверных страниц, догрузка идёт через
   server actions (`getDoctors`, `getServices`), кнопка — [`components/LoadMoreButton.js`](components/LoadMoreButton.js:1).
 - **Профили**: [`views/DoctorProfile.js`](views/DoctorProfile.js:1) и
-  [`views/ServiceProfile.js`](views/ServiceProfile.js:1); прайс-таблица — [`views/PriceList.js`](views/PriceList.js:1).
+  [`views/ServiceProfile.js`](views/ServiceProfile.js:1). Прайс-таблица вынесена в общий
+  [`views/PriceList.js`](views/PriceList.js:1) и переиспользуется обоими профилями, поэтому разметка
+  прайса между врачом и услугой больше не дублируется.
 - **Навигация**: [`layouts/Header.js`](layouts/Header.js:1) (логотип, меню, поиск),
   [`layouts/Breadcrumbs.js`](layouts/Breadcrumbs.js:1) + [`components/BreadcrumbsItems.js`](components/BreadcrumbsItems.js:1).
 - **Поиск**: [`components/Search.js`](components/Search.js:1) — клиентская форма, ведущая на `/search?q=…`.
@@ -199,7 +200,14 @@ dev.db                   SQLite-база (коммитится, данные т�
 [`app/globals.css`](app/globals.css:1) содержит:
 
 - `@import 'tailwindcss'` и блок `@theme` с брейкпоинтом `--breakpoint-xs` и цветовыми токенами
-  (`--color-ruby`, `--color-burgundy`, `--color-navy`, `--color-indigo`, `--color-cream`, `--color-dark`).
+  (`--color-ruby`, `--color-burgundy`, `--color-indigo`, `--color-cream`, `--color-dark`).
+- Роли цветов разделены: `--color-indigo` — единый цвет заголовков на всех страницах,
+  `--color-dark` — основной текст, `--color-cream` — фон, `--color-ruby` и `--color-burgundy` —
+  акцент, ссылки и цены. Отдельного оттенка «navy» в системе нет: раньше заголовки на части
+  страниц красились в него, теперь везде используется `indigo`.
+- Вторичные цвета заданы семантически, а не «серыми» оттенками Tailwind, и сведены к четырём:
+  `--color-muted` (вторичный текст), `--color-faint` (разделители), `--color-surface`
+  (приглушённая поверхность) и `--color-line` (границы). Утилиты `gray-*` в разметке не используются.
 - Типографические классы `.t1/.t2/.t3`, `.p1/.p2/.p3`, `.a1`, `.btn`, `.btn-solid` и layout-классы
   `.wrapper`, `.section`, `.link`.
 

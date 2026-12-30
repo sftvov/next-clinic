@@ -30,8 +30,6 @@
 
 ## 🟢 Мелочи и недоделки
 
-- Дубликат кода прайса: `views/ServiceProfile.js` и `views/DoctorProfile.js` почти
-  идентичны — стоит объединить в один компонент.
 - `views/ServicesList.js` и `views/DoctorsList.js` дублируют логику пагинации — общий хук.
 - `README.md` — дефолтный от create-next-app, не описывает проект/запуск/сидинг.
 - В doctor-запросах `'' AS description` (`app/doctors/[slug]/page.js`) — заглушка,

@@ -24,7 +24,7 @@ export default function DoctorCard({ doctor }) {
         </h2>
 
         <div className='mt-auto'>
-          <p className="text-gray-600 p2">
+          <p className="text-muted p2">
             {doctor.specialties || 'Специальность не указана'}
           </p>
 

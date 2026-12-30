@@ -70,7 +70,7 @@ export default function DoctorsList({ initialDoctors, total }) {
           ))}
         </div>
 
-        {visible < total && <LoadMoreButton onLoadMore={loadMore} step={step} total={total} visible={visible} loading={loading} containerClass="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4" wrapperClass="col-span-2 sm:col-start-2 sm:col-span-1 lg:col-start-2 lg:col-span-2 xl:col-start-3 xl:col-span-1 px-2 md:px-4" />}
+        <LoadMoreButton onLoadMore={loadMore} step={step} total={total} visible={visible} loading={loading} />
       </div>
     </section>
   );

@@ -174,11 +174,12 @@ dev.db                   SQLite-база (коммитится, данные т�
 
 - **Карточки**: [`components/DoctorCard.js`](components/DoctorCard.js:1) и
   [`components/ServiceCard.js`](components/ServiceCard.js:1) показывают фото, имя, специальности/цену
-  и ссылку «Подробнее».
+  и ссылку «Подробнее». Название карточки — `<h2>`, единый уровень у врача и услуги.
 - **Списки**: [`views/DoctorsList.js`](views/DoctorsList.js:1) и
   [`views/ServicesList.js`](views/ServicesList.js:1) — клиентские компоненты с пагинацией.
   Начальные данные и общее количество приходят из серверных страниц, догрузка идёт через
-  server actions (`getDoctors`, `getServices`), кнопка — [`components/LoadMoreButton.js`](components/LoadMoreButton.js:1).
+  server actions (`getDoctors`, `getServices`), кнопка — [`components/LoadMoreButton.js`](components/LoadMoreButton.js:1)
+  (сама центрируется и скрывается, когда всё загружено).
 - **Профили**: [`views/DoctorProfile.js`](views/DoctorProfile.js:1) и
   [`views/ServiceProfile.js`](views/ServiceProfile.js:1). Прайс-таблица вынесена в общий
   [`views/PriceList.js`](views/PriceList.js:1) и переиспользуется обоими профилями, поэтому разметка
@@ -209,7 +210,10 @@ dev.db                   SQLite-база (коммитится, данные т�
   `--color-muted` (вторичный текст), `--color-faint` (разделители), `--color-surface`
   (приглушённая поверхность) и `--color-line` (границы). Утилиты `gray-*` в разметке не используются.
 - Типографические классы `.t1/.t2/.t3`, `.p1/.p2/.p3`, `.a1`, `.btn`, `.btn-solid` и layout-классы
-  `.wrapper`, `.section`, `.link`.
+  `.wrapper`, `.section`, `.page`, `.link`.
+- Каркас страниц унифицирован: контентные страницы собираются из `.wrapper` (вертикальный ритм)
+  и `.section` (центрированный контейнер), а страницы без хлебных крошек (`/search`, 404, error,
+  loading) используют единый класс `.page` (контейнер с вертикальными отступами).
 
 ## SEO и метаданные
 

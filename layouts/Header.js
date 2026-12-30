@@ -6,16 +6,16 @@ export default function Header() {
     <header className="py-4 bg-white sticky top-0 z-2">
       <div className="section flex justify-between items-center gap-4">
         {/* Логотип */}
-        <Link href="/" className=" duration-300 text-indigo t2 hover:text-ruby">
+        <Link href="/" className="transition-colors duration-300 text-indigo t2 hover:text-ruby">
           Клиника
         </Link>
 
         {/* Навигация */}
         <nav className="flex items-center gap-4 md:gap-6">
-          <Link href="/doctors" className="duration-300 text-muted hover:text-ruby p2">
+          <Link href="/doctors" className="transition-colors duration-300 text-muted hover:text-ruby p2">
             Врачи
           </Link>
-          <Link href="/services" className="duration-300 text-muted hover:text-ruby p2">
+          <Link href="/services" className="transition-colors duration-300 text-muted hover:text-ruby p2">
             Услуги
           </Link>
         </nav>

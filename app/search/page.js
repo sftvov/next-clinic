@@ -20,7 +20,7 @@ export default async function SearchPage({ searchParams }) {
   const hasResults = doctors.length > 0 || services.length > 0;
 
   return (
-    <div className="section py-8">
+    <div className="page">
       <h1 className="t1 text-indigo mb-6">
         Результаты поиска {query && `по запросу «${query}»`}
       </h1>

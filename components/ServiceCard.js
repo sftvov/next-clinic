@@ -20,11 +20,11 @@ export default function ServiceCard({ service }) {
 
       {/* Контент */}
       <div className="flex flex-col flex-1">
-        <h3 className="text-indigo t3">
+        <h2 className="text-indigo t3">
           <Link href={`/services/${service.slug}`} className="hover:text-ruby transition-colors">
             {service.name}
           </Link>
-        </h3>
+        </h2>
 
         <div className="mt-auto">
           {service.price_from && (

@@ -6,13 +6,13 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="section py-16 flex flex-col items-center text-center gap-6">
+    <div className="page flex flex-col items-center text-center gap-6">
       <p className="a1">404</p>
       <h1 className="t2 text-indigo">Страница не найдена</h1>
       <p className="p1 text-muted max-w-xl">
         Возможно, страница была удалена или вы указали неверный адрес.
       </p>
-      <Link href="/" className="btn-solid">
+      <Link href="/" className="btn-solid btn">
         На главную
       </Link>
     </div>

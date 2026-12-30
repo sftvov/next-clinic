@@ -12,7 +12,7 @@ export default function BreadcrumbsItems({ items, className = '' }) {
             {isLast ? (
               <span className="text-muted font-medium">{item.label}</span>
             ) : (
-              <Link href={item.href} className="text-ruby hover:text-burgundy transition-colors">
+              <Link href={item.href} className="link">
                 {item.label}
               </Link>
             )}

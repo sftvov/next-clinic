@@ -12,7 +12,7 @@ export default function PriceList({ prices, title = 'Прайс-лист усл�
   return (
     <div className="section">
       <div className="flex flex-col bg-white rounded-xl">
-        <h2 className="text-indigo t1 px-4 py-8 xl:px-8">{title}</h2>
+        <h2 className="text-indigo t2 px-4 py-8 xl:px-8">{title}</h2>
         <div className="overflow-auto mb-8 xl:mx-4 bg-white border-line rounded-xl border">
           {/* Таблица */}
           <table className="w-full">

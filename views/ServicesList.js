@@ -23,9 +23,9 @@ export default function ServicesList({ initialServices, total }) {
   };
   return (
     <section className="section">
-      <div className='container flex flex-col gap-8'>
+      <div className='container c-8'>
         <h1 className="text-indigo t1 text-center">Наши услуги</h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 g">
           {services.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}

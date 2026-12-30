@@ -82,9 +82,10 @@ body {
 }
 
 @layer components {
-  body, html {
+  body,
+  html {
     @apply h-screen;
-}
+  }
 
   .wrapper {
     @apply flex flex-col w-full min-h-screen;
@@ -111,4 +112,34 @@ body {
       }
     }
   }
+}
+
+@utility gx {
+  @apply gap-x-5 md:gap-x-6;
+}
+
+@utility gy {
+  @apply gap-y-5 md:gap-y-6;
+}
+
+@utility g {
+  @apply gx gy;
+}
+
+@utility card {
+  @apply px-5 py-6 md:px-6;
+}
+
+@utility row {
+  @apply flex flex-row g;
+}
+
+@utility r-* {
+  @apply flex flex-row;
+  column-gap: calc(var(--spacing) * --value(integer));
+}
+
+@utility c-* {
+  @apply flex flex-col;
+  row-gap: calc(var(--spacing) * --value(integer));
 }

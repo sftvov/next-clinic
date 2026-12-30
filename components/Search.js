@@ -15,7 +15,7 @@ export default function Search() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="hidden md:flex items-center gap-2">
+    <form onSubmit={handleSubmit} className="hidden md:r-2 items-center">
       <input
         type="text"
         value={query}

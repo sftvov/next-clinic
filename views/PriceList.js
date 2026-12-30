@@ -3,7 +3,7 @@ export default function PriceList({ prices, title = 'Прайс-лист усл�
     return (
       <div className="section">
         <div className="container">
-          <div className="bg-surface rounded-xl p-6 text-center text-muted">
+          <div className="bg-surface rounded-xl card text-center text-muted">
             Нет доступных услуг
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function PriceList({ prices, title = 'Прайс-лист усл�
                 {prices.map((item, index) => (
                   <tr key={index} className={index % 2 === 0 ? '' : 'bg-surface'}>
                     <td className="p-4">
-                      <div className="flex flex-col gap-2">
+                      <div className="c-2">
                         <span className="p1">{item.name}</span>
                         <span className="text-muted font-mono p1 sm:hidden">{item.code}</span>
                       </div>

@@ -7,7 +7,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <section className="section">
-      <div className="container flex flex-col items-center text-center gap-6">
+      <div className="container c-6 items-center text-center">
         <p className="a1">404</p>
         <h1 className="t2 text-indigo">Страница не найдена</h1>
         <p className="p1 text-muted max-w-xl">

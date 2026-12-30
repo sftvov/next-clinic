@@ -4,7 +4,7 @@ export default function ServiceProfile({ service }) {
   return (
     <div className="section">
       <div className="container">
-        <div className='flex flex-col lg:flex-row items-center gap-4 md:gap-8'>
+        <div className='c-4 md:c-8 lg:r-8 items-center'>
           <div className="lg:w-3/5 flex justify-center">
             <div className="relative w-full aspect-3/2 rounded-2xl overflow-hidden shadow-lg">
               <Image
@@ -17,7 +17,7 @@ export default function ServiceProfile({ service }) {
               />
             </div>
           </div>
-          <div className='lg:w-2/5 flex flex-col gap-2' >
+          <div className='lg:w-2/5 c-2' >
             <h1 className="text-indigo t2">
               {service.name}
             </h1>

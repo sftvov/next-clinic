@@ -6,7 +6,7 @@ export default function ServiceCard({ service, query }) {
   return (
     <article
       id={`service-${service.id}`}
-      className="scroll-mt-4 duration-300 transition-shadow flex flex-col gap-4 bg-white rounded-xl p-4 shadow-md hover:shadow-lg"
+      className="scroll-mt-4 duration-300 transition-shadow c-4 bg-white rounded-xl card shadow-md hover:shadow-lg"
     >
       {/* Картинка (квадратная, слева) */}
       <div className="relative overflow-hidden w-full aspect-3/2 rounded-lg">

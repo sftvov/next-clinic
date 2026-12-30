@@ -4,14 +4,14 @@ import Search from '@/components/Search';
 export default function Header() {
   return (
     <header className="py-4 bg-white sticky top-0 z-2">
-      <div className="container flex justify-between items-center gap-4">
+      <div className="container r-4 justify-between items-center">
         {/* Логотип */}
         <Link href="/" className="transition-colors duration-300 text-indigo t2 hover:text-ruby">
           Клиника
         </Link>
 
         {/* Навигация */}
-        <nav className="flex items-center gap-4 md:gap-6">
+        <nav className="r-4 md:r-6 items-center">
           <Link href="/doctors" className="transition-colors duration-300 text-muted hover:text-ruby p2">
             Врачи
           </Link>

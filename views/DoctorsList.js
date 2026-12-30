@@ -61,10 +61,10 @@ export default function DoctorsList({ initialDoctors, total }) {
 
   return (
     <section className="section">
-      <div className="container flex flex-col gap-8">
+      <div className="container c-8">
         <h1 className="text-indigo t1 text-center">Наши врачи</h1>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 g">
           {doctors.map((doctor) => (
             <DoctorCard key={doctor.id} doctor={doctor} />
           ))}

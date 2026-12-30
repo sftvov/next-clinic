@@ -103,7 +103,7 @@ export default async function SqlTestPage() {
 
   return (
     <div className="section">
-      <div className="flex flex-col gap-8">
+      <div className="c-8">
         <h1 className="t1">🧪 SQL Тестирование</h1>
         <SqlQuery query={doctorsQuery} data={doctors} title="👨‍⚕️ Врачи со специальностями и ценами" />
         <SqlQuery query={specialtiesCountQuery} data={specialtiesCount} title="📊 Специальности с количеством врачей" />

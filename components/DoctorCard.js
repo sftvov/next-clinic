@@ -6,7 +6,7 @@ export default function DoctorCard({ doctor, query }) {
   return (
     <article
       id={`doctor-${doctor.id}`}
-      className="transition-shadow duration-300 flex flex-col gap-2 xs:gap-4 bg-white rounded-xl p-2 md:p-4 shadow-md hover:shadow-lg scroll-mt-4"
+      className="transition-shadow duration-300 c-2 xs:c-4 bg-white rounded-xl card shadow-md hover:shadow-lg scroll-mt-4"
     >
 
       <div className="relative w-full aspect-2/3 rounded-lg overflow-hidden">

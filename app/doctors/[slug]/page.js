@@ -32,6 +32,9 @@ export async function generateMetadata({ params }) {
   return {
     title: doctor.name,
     description: description || undefined,
+    alternates: {
+      canonical: `/doctors/${encodeURIComponent(slug)}`,
+    },
     openGraph: {
       title: doctor.name,
       description: description || undefined,

@@ -25,6 +25,9 @@ export async function generateMetadata({ params }) {
   return {
     title: service.name,
     description: service.description || undefined,
+    alternates: {
+      canonical: `/services/${encodeURIComponent(slug)}`,
+    },
     openGraph: {
       title: service.name,
       description: service.description || undefined,

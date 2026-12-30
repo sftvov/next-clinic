@@ -2,6 +2,7 @@ import { ViewTransitions } from 'next-view-transitions';
 import './globals.css';
 import { Inter, Roboto, Montserrat } from 'next/font/google';
 import Header from '@/layouts/Header';
+import { siteUrl, siteName, siteDescription } from '@/lib/site';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -20,11 +21,6 @@ const montserrat = Montserrat({
   weight: ['700'],
   display: 'swap',
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-const siteName = 'Клиника';
-const siteDescription =
-  'Медицинская клиника: запись к врачам, каталог специальностей и услуг, актуальные цены.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

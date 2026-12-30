@@ -9,8 +9,10 @@
   на месте, экспорты приведены к `doctorsData` / `servicesData`, в услуги добавлены массивы
   `prices`. Оба скрипта (`scripts/seed-doctors.js`, `scripts/seed-services.js`) проходят
   с кодом 0, счётчики совпадают с исходной БД (46 услуг, 53 прайса, 32 врача, 25 специальностей).
-  Осталось: `package.json` всё ещё объявляет `"seed": "node scripts/add-new-doctors.js"`,
-  а такого файла нет — `npm run seed` не работает, нужен либо скрипт, либо правка `package.json`.
+- **`npm run seed` починен.** `package.json` больше не ссылается на отсутствующий
+  `scripts/add-new-doctors.js`; команда запускает оба существующих скрипта в правильном
+  порядке: `node scripts/seed-doctors.js && node scripts/seed-services.js`. `npm run seed`
+  проходит с кодом 0, счётчики таблиц совпадают (32 врача, 25 специальностей, 46 услуг, 53 прайса).
 - **`dev.db` в git — не проблема.** Данные тестовые, БД коммитится осознанно.
 - **Дубликат `prices.code` устранён.** В БД больше нет повторяющихся кодов.
 
@@ -102,10 +104,8 @@
 
 ## Приоритеты, что чинить первым
 
-1. Закрыть хвост по сидингу: `package.json` `"seed"` ссылается на отсутствующий
-   `scripts/add-new-doctors.js` — создать файл или поправить команду.
-2. Починить `useEffect` в `DoctorsList` (убрать ошибку линтера).
-3. Вынести доступ к БД в `lib/db.js` и общие запросы в слой данных.
-4. Добавить `metadata`, `not-found`, `error`, 404-статусы.
-5. Починить CSS view-transitions и опечатку `cursor-pointer`.
-6. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).
+1. Починить `useEffect` в `DoctorsList` (убрать ошибку линтера).
+2. Вынести доступ к БД в `lib/db.js` и общие запросы в слой данных.
+3. Добавить `metadata`, `not-found`, `error`, 404-статусы.
+4. Починить CSS view-transitions и опечатку `cursor-pointer`.
+5. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).

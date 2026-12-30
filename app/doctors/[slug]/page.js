@@ -7,6 +7,7 @@ import {
   getDoctorSlugs,
   getDoctorPrices,
 } from '@/lib/repositories/doctors';
+import { normalizeSlug } from '@/lib/validation';
 
 export async function generateStaticParams() {
   return getDoctorSlugs().map((doctor) => ({
@@ -15,8 +16,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const doctor = getDoctorBySlug(slug);
+  const slug = normalizeSlug((await params).slug);
+  const doctor = slug ? getDoctorBySlug(slug) : null;
 
   if (!doctor) {
     return { title: 'Врач не найден' };
@@ -43,9 +44,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function DoctorPage({ params }) {
-  const { slug } = await params;
+  const slug = normalizeSlug((await params).slug);
 
-  const doctor = getDoctorBySlug(slug);
+  const doctor = slug ? getDoctorBySlug(slug) : null;
 
   if (!doctor) {
     notFound();

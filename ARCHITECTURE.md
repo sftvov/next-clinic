@@ -64,6 +64,7 @@ layouts/                 каркас страницы
   Header.js, Breadcrumbs.js
 lib/                     слой данных
   db.js                  единое соединение с SQLite
+  validation.js          нормализация и валидация входных данных
   site.js                базовый URL и тексты сайта (метаданные, sitemap, robots)
   repositories/doctors.js, services.js  запросы по доменам
 data/                    исходные данные для сидинга
@@ -95,6 +96,25 @@ dev.db                   SQLite-база (коммитится, данные т�
 (`app/doctors/actions/getDoctors.js`, `app/services/actions/getServices.js`) и
 `app/sql-test/page.js` больше не открывают/закрывают БД и не дублируют SQL — они вызывают
 функции репозиториев.
+
+## Валидация входных данных
+
+Все недоверенные входные данные нормализуются в единой точке — [`lib/validation.js`](lib/validation.js:1):
+
+- **Поиск.** [`app/search/page.js`](app/search/page.js:1) прогоняет `q` через `normalizeSearchQuery`:
+  значение приводится к строке (в `searchParams` массив схлопывается до первого элемента),
+  обрезаются пробелы и ограничивается длина. В репозиториях шаблон для `LIKE` собирается через
+  `escapeLikePattern`, а запрос выполняется с `ESCAPE '\'`, поэтому `%` и `_` из ввода ищутся
+  буквально, а не как SQL-шаблон.
+- **Пагинация.** Server actions [`app/doctors/actions/getDoctors.js`](app/doctors/actions/getDoctors.js:1)
+  и [`app/services/actions/getServices.js`](app/services/actions/getServices.js:1) принимают
+  `offset`/`limit` с клиента и прогоняют их через `normalizePagination`: значения приводятся к
+  целым числам, отрицательные отсекаются, `limit` ограничен сверху (нельзя запросить всю таблицу разом).
+- **Slug.** Профили [`app/doctors/[slug]/page.js`](app/doctors/[slug]/page.js:1) и
+  [`app/services/[slug]/page.js`](app/services/[slug]/page.js:1) приводят параметр маршрута через
+  `normalizeSlug`: нестроковый или пустой slug даёт `notFound()`, а не падение запроса.
+
+Все SQL-запросы остаются параметризованными — валидация дополняет, но не заменяет плейсхолдеры.
 
 ## Схема базы данных
 
@@ -218,8 +238,8 @@ dev.db                   SQLite-база (коммитится, данные т�
 ## Поиск
 
 [`app/search/page.js`](app/search/page.js:1) читает `q` из `searchParams` и вызывает
-`searchDoctors`/`searchServices`. Сейчас это `LIKE '%…%'` только по `name`, без экранирования
-`%`/`_`, пагинации и подсветки — ограничения перечислены в PROJECT_REVIEW.md.
+`searchDoctors`/`searchServices`. Сейчас это `LIKE '%…%'` только по `name` (спецсимволы `%`/`_`
+экранируются, см. «Валидация входных данных»), без пагинации и подсветки — оставшиеся ограничения перечислены в PROJECT_REVIEW.md.
 
 ## Переменные окружения
 
@@ -230,5 +250,4 @@ dev.db                   SQLite-база (коммитится, данные т�
 
 ## Дальнейшие работы
 
-Оставшиеся проблемы (деплой SQLite, валидация, оптимизация картинок, поиск, удаление
-`sql-test`, рефакторинг дублей) собраны в [`PROJECT_REVIEW.md`](PROJECT_REVIEW.md).
+Оставшиеся проблемы (оптимизация картинок, доработка поиска, рефакторинг дублей) собраны в [`PROJECT_REVIEW.md`](PROJECT_REVIEW.md). Деплой SQLite отложен: проект учебный, запуск локально.

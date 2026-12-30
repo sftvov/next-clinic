@@ -7,6 +7,7 @@ import {
   getServiceSlugs,
   getServicePrices,
 } from '@/lib/repositories/services';
+import { normalizeSlug } from '@/lib/validation';
 
 export async function generateStaticParams() {
   return getServiceSlugs().map((service) => ({
@@ -15,8 +16,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const slug = normalizeSlug((await params).slug);
+  const service = slug ? getServiceBySlug(slug) : null;
 
   if (!service) {
     return { title: 'Услуга не найдена' };
@@ -36,9 +37,9 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ServicePage({ params }) {
-  const { slug } = await params;
+  const slug = normalizeSlug((await params).slug);
 
-  const service = getServiceBySlug(slug);
+  const service = slug ? getServiceBySlug(slug) : null;
 
   if (!service) {
     notFound();

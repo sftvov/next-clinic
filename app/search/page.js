@@ -2,6 +2,7 @@ import DoctorCard from '@/components/DoctorCard';
 import ServiceCard from '@/components/ServiceCard';
 import { searchDoctors } from '@/lib/repositories/doctors';
 import { searchServices } from '@/lib/repositories/services';
+import { normalizeSearchQuery } from '@/lib/validation';
 
 export const metadata = {
   title: 'Поиск',
@@ -11,7 +12,7 @@ export const metadata = {
 export default async function SearchPage({ searchParams }) {
   // Если searchParams нет — используем пустой объект
   const params = await searchParams || {};
-  const query = params.q?.trim() || '';
+  const query = normalizeSearchQuery(params.q);
 
   const doctors = query ? searchDoctors(query) : [];
   const services = query ? searchServices(query) : [];

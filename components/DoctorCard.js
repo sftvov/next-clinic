@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import Highlight from '@/components/Highlight';
 
-export default function DoctorCard({ doctor }) {
+export default function DoctorCard({ doctor, query }) {
   return (
     <article
       id={`doctor-${doctor.id}`}
@@ -20,12 +21,14 @@ export default function DoctorCard({ doctor }) {
 
       <div className='flex flex-col flex-1'>
         <h2 className="text-indigo t3">
-          {doctor.name}
+          <Highlight text={doctor.name} query={query} />
         </h2>
 
         <div className='mt-auto'>
           <p className="text-muted p2">
-            {doctor.specialties || 'Специальность не указана'}
+            {doctor.specialties
+              ? <Highlight text={doctor.specialties} query={query} />
+              : 'Специальность не указана'}
           </p>
 
           {doctor.price_from && (

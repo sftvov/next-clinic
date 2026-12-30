@@ -53,11 +53,12 @@ app/                     маршруты App Router и глобальные ф�
     [slug]/page.js       профиль услуги (SSG)
     actions/getServices.js server action для догрузки
   search/page.js         результаты поиска
+  search/actions/        server actions догрузки результатов поиска
   sql-test/page.js       отладочная страница дампов SQL
 components/              переиспользуемые презентационные компоненты
-  DoctorCard.js, ServiceCard.js, Search.js, LoadMoreButton.js, BreadcrumbsItems.js
-views/                   составные блоки страниц (списки, профили, прайс, SQL)
-  DoctorsList.js, ServicesList.js, DoctorProfile.js, ServiceProfile.js,
+  DoctorCard.js, ServiceCard.js, Search.js, Highlight.js, LoadMoreButton.js, BreadcrumbsItems.js
+views/                   составные блоки страниц (списки, профили, прайс, поиск, SQL)
+  DoctorsList.js, ServicesList.js, SearchResults.js, DoctorProfile.js, ServiceProfile.js,
   PriceList.js, SqlQuery.js
 layouts/                 каркас страницы
   Header.js, Breadcrumbs.js
@@ -86,9 +87,10 @@ dev.db                   SQLite-база (коммитится, данные т�
   от повторного открытия дескриптора при HMR в dev-режиме.
 - **[`lib/repositories/doctors.js`](lib/repositories/doctors.js:1)** и
   **[`lib/repositories/services.js`](lib/repositories/services.js:1)** — репозитории с функциями
-  выборки (`getDoctors`, `getDoctorBySlug`, `countDoctors`, `getDoctorPrices`, `searchDoctors`
-  и аналоги для услуг). «Большой» SQL собран здесь в одном месте, в том числе общий набор колонок
-  `DOCTOR_COLUMNS` (специальности через `GROUP_CONCAT` и минимальная цена через подзапрос).
+  выборки (`getDoctors`, `getDoctorBySlug`, `countDoctors`, `getDoctorPrices`, `searchDoctors`,
+  `countSearchDoctors` и аналоги для услуг). «Большой» SQL собран здесь в одном месте, в том числе
+  общий набор колонок `DOCTOR_COLUMNS` (специальности через `GROUP_CONCAT` и минимальная цена
+  через подзапрос).
 
 Страницы (`app/doctors/page.js`, `app/doctors/[slug]/page.js`, `app/services/page.js`,
 `app/services/[slug]/page.js`, `app/search/page.js`), server actions
@@ -186,7 +188,11 @@ dev.db                   SQLite-база (коммитится, данные т�
   прайса между врачом и услугой больше не дублируется.
 - **Навигация**: [`layouts/Header.js`](layouts/Header.js:1) (логотип, меню, поиск),
   [`layouts/Breadcrumbs.js`](layouts/Breadcrumbs.js:1) + [`components/BreadcrumbsItems.js`](components/BreadcrumbsItems.js:1).
-- **Поиск**: [`components/Search.js`](components/Search.js:1) — клиентская форма, ведущая на `/search?q=…`.
+- **Поиск**: [`components/Search.js`](components/Search.js:1) — клиентская форма, ведущая на
+  `/search?q=…`; результаты рендерит [`views/SearchResults.js`](views/SearchResults.js:1) —
+  клиентский компонент с двумя секциями (врачи и услуги) и раздельной догрузкой через
+  server actions. Совпадения в именах и специальностях подсвечивает
+  [`components/Highlight.js`](components/Highlight.js:1).
 
 Изображения выводятся через `next/image`: фото карточек в списках грузятся лениво (по умолчанию),
 а главные фото на страницах профилей помечены `priority` — они и есть LCP-элемент страницы.
@@ -244,9 +250,25 @@ dev.db                   SQLite-база (коммитится, данные т�
 
 ## Поиск
 
-[`app/search/page.js`](app/search/page.js:1) читает `q` из `searchParams` и вызывает
-`searchDoctors`/`searchServices`. Сейчас это `LIKE '%…%'` только по `name` (спецсимволы `%`/`_`
-экранируются, см. «Валидация входных данных»).
+[`app/search/page.js`](app/search/page.js:1) читает `q` из `searchParams` (нормализация через
+`normalizeSearchQuery`), получает первую страницу результатов и **общее число** совпадений:
+`searchDoctors`/`countSearchDoctors` и `searchServices`/`countSearchServices`. Дальше рендерится
+[`views/SearchResults.js`](views/SearchResults.js:1): врачи и услуги показываются отдельными
+секциями, и каждая секция догружается кнопкой «Показать ещё» через server actions
+[`app/search/actions/searchDoctors.js`](app/search/actions/searchDoctors.js:1) и
+[`app/search/actions/searchServices.js`](app/search/actions/searchServices.js:1)
+(`offset`/`limit` проходят `normalizePagination`).
+
+Поиск идёт не только по названию:
+
+- **Врачи** — по имени и по названию любой специальности (через `EXISTS` по `doctor_specialties`).
+- **Услуги** — по названию, описанию и **коду** входящих в услугу прайс-позиций (`prices.code`).
+
+Результаты сортируются **по релевантности**, а не по `id`: точное совпадение имени → совпадение
+с начала → вхождение внутри → совпадение по специальности/коду/описанию. Ничья разрешается
+именем и `id`, поэтому порядок стабилен при постраничной догрузке. Спецсимволы `%`/`_` в запросе
+экранируются (см. «Валидация входных данных»), подсветку найденного выполняет
+[`components/Highlight.js`](components/Highlight.js:1).
 
 ## Переменные окружения
 

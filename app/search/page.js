@@ -1,7 +1,6 @@
-import DoctorCard from '@/components/DoctorCard';
-import ServiceCard from '@/components/ServiceCard';
-import { searchDoctors } from '@/lib/repositories/doctors';
-import { searchServices } from '@/lib/repositories/services';
+import SearchResults from '@/views/SearchResults';
+import { searchDoctors, countSearchDoctors } from '@/lib/repositories/doctors';
+import { searchServices, countSearchServices } from '@/lib/repositories/services';
 import { normalizeSearchQuery } from '@/lib/validation';
 
 export const metadata = {
@@ -9,15 +8,22 @@ export const metadata = {
   description: 'Поиск врачей и услуг клиники.',
 };
 
+// Лимиты начальной выдачи кратны колонкам сетки в SearchResults
+// и совпадают с шагом догрузки, поэтому offset = число уже показанных карточек.
+const DOCTOR_LIMIT = 10;
+const SERVICE_LIMIT = 6;
+
 export default async function SearchPage({ searchParams }) {
   // Если searchParams нет — используем пустой объект
   const params = await searchParams || {};
   const query = normalizeSearchQuery(params.q);
 
-  const doctors = query ? searchDoctors(query) : [];
-  const services = query ? searchServices(query) : [];
+  const doctors = query ? searchDoctors(query, { limit: DOCTOR_LIMIT }) : [];
+  const doctorsTotal = query ? countSearchDoctors(query) : 0;
+  const services = query ? searchServices(query, { limit: SERVICE_LIMIT }) : [];
+  const servicesTotal = query ? countSearchServices(query) : 0;
 
-  const hasResults = doctors.length > 0 || services.length > 0;
+  const hasResults = doctorsTotal > 0 || servicesTotal > 0;
 
   return (
     <div className="page">
@@ -33,28 +39,14 @@ export default async function SearchPage({ searchParams }) {
         <p className="p1 text-muted">Ничего не найдено по запросу «{query}»</p>
       )}
 
-      {/* Врачи */}
-      {doctors.length > 0 && (
-        <div className="mb-12">
-          <h2 className="t2 text-indigo mb-4">Врачи ({doctors.length})</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4">
-            {doctors.map((doctor) => (
-              <DoctorCard key={doctor.id} doctor={doctor} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Услуги */}
-      {services.length > 0 && (
-        <div>
-          <h2 className="t2 text-indigo mb-4">Услуги ({services.length})</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-4">
-            {services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </div>
-        </div>
+      {query && hasResults && (
+        <SearchResults
+          query={query}
+          initialDoctors={doctors}
+          doctorsTotal={doctorsTotal}
+          initialServices={services}
+          servicesTotal={servicesTotal}
+        />
       )}
     </div>
   );

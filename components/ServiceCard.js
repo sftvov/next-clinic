@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import Highlight from '@/components/Highlight';
 
-export default function ServiceCard({ service }) {
+export default function ServiceCard({ service, query }) {
   return (
     <article
       id={`service-${service.id}`}
@@ -22,7 +23,7 @@ export default function ServiceCard({ service }) {
       <div className="flex flex-col flex-1">
         <h2 className="text-indigo t3">
           <Link href={`/services/${service.slug}`} className="hover:text-ruby transition-colors">
-            {service.name}
+            <Highlight text={service.name} query={query} />
           </Link>
         </h2>
 

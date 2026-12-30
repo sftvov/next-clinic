@@ -30,7 +30,7 @@
 - `npm run dev` — dev-сервер.
 - `npm run build` — production-сборка (86 страниц).
 - `npm run start` — запуск собранного приложения.
-- `npm run lint` — ESLint (0 ошибок, остаются только warning'и про `<img>`).
+- `npm run lint` — ESLint (0 ошибок).
 - `npm run seed` — `node scripts/seed-doctors.js && node scripts/seed-services.js`.
 
 ## Структура каталогов
@@ -54,7 +54,7 @@ app/                     маршруты App Router и глобальные ф�
     [slug]/page.js       профиль услуги (SSG)
     actions/getServices.js server action для догрузки
   search/page.js         результаты поиска
-  sql-test/page.js       отладочная страница дампов SQL (см. PROJECT_REVIEW.md)
+  sql-test/page.js       отладочная страница дампов SQL
 components/              переиспользуемые презентационные компоненты
   DoctorCard.js, ServiceCard.js, Search.js, LoadMoreButton.js, BreadcrumbsItems.js
 views/                   составные блоки страниц (списки, профили, прайс, SQL)
@@ -169,7 +169,7 @@ dev.db                   SQLite-база (коммитится, данные т�
 | `/robots.txt` | [`app/robots.js`](app/robots.js:1) | Metadata route (на сборке) |
 
 Профили врача и услуги читают SQLite на этапе сборки через `generateStaticParams` — это осознанное
-решение для тестовых данных, но оно ограничивает деплой (см. PROJECT_REVIEW.md).
+решение для тестовых данных, страницы отдаются как статика.
 
 ## Слой представления
 
@@ -239,7 +239,7 @@ dev.db                   SQLite-база (коммитится, данные т�
 
 [`app/search/page.js`](app/search/page.js:1) читает `q` из `searchParams` и вызывает
 `searchDoctors`/`searchServices`. Сейчас это `LIKE '%…%'` только по `name` (спецсимволы `%`/`_`
-экранируются, см. «Валидация входных данных»), без пагинации и подсветки — оставшиеся ограничения перечислены в PROJECT_REVIEW.md.
+экранируются, см. «Валидация входных данных»).
 
 ## Переменные окружения
 
@@ -247,7 +247,3 @@ dev.db                   SQLite-база (коммитится, данные т�
 | --- | --- | --- |
 | `DATABASE_PATH` | путь к файлу SQLite | `dev.db` в корне проекта |
 | `NEXT_PUBLIC_SITE_URL` | базовый URL сайта для метаданных | `http://localhost:3000` |
-
-## Дальнейшие работы
-
-Оставшиеся проблемы (оптимизация картинок, доработка поиска, рефакторинг дублей) собраны в [`PROJECT_REVIEW.md`](PROJECT_REVIEW.md). Деплой SQLite отложен: проект учебный, запуск локально.

@@ -1,4 +1,3 @@
-import { ViewTransitions } from 'next-view-transitions';
 import './globals.css';
 import { Inter, Roboto, Montserrat } from 'next/font/google';
 import Header from '@/layouts/Header';
@@ -40,13 +39,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ViewTransitions>
-      <html lang="ru">
-        <body>            
-          <Header />
-          {children}
-        </body>
-      </html>
-    </ViewTransitions>
+    <html lang="ru">
+      <body>
+        <Header />
+        {children}
+      </body>
+    </html>
   );
 }

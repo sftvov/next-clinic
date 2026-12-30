@@ -1,4 +1,4 @@
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 
 export default function BreadcrumbsItems({ items, className = '' }) {
   if (!items || items.length === 0) return null;

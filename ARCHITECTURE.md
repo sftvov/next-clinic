@@ -8,7 +8,8 @@
 
 Приложение на **Next.js 16 (App Router, Turbopack)** и **React 19** с серверными компонентами.
 Данные хранятся в **SQLite** (драйвер `better-sqlite3`, синхронный). Вёрстка — **Tailwind CSS v4**,
-анимации переходов между страницами — через `next-view-transitions`.
+изображения выводятся через `next/image`. Переходы между страницами — обычная навигация Next.js,
+View Transitions API не используется.
 
 Это незаконченное приложение клиники: каталог врачей и медицинских услуг, прайс-листы,
 поиск и SEO-страницы профилей.
@@ -20,7 +21,6 @@
 | `next` 16.2.10 | фреймворк, App Router, Turbopack |
 | `react` / `react-dom` 19.2.4 | UI, серверные компоненты |
 | `better-sqlite3` ^12 | синхронный драйвер SQLite |
-| `next-view-transitions` ^0.3.5 | обёртка над View Transitions API |
 | `transliteration` ^2.6.1 | генерация slug из кириллицы |
 | `tailwindcss` ^4 + `@tailwindcss/postcss` | стили |
 | `eslint` ^9 + `eslint-config-next` | линтинг |
@@ -28,7 +28,7 @@
 Скрипты в [`package.json`](package.json:6):
 
 - `npm run dev` — dev-сервер.
-- `npm run build` — production-сборка (86 страниц).
+- `npm run build` — production-сборка (88 страниц).
 - `npm run start` — запуск собранного приложения.
 - `npm run lint` — ESLint (0 ошибок).
 - `npm run seed` — `node scripts/seed-doctors.js && node scripts/seed-services.js`.
@@ -37,9 +37,9 @@
 
 ```
 app/                     маршруты App Router и глобальные файлы
-  layout.js              корневой layout: шрифты, метаданные, ViewTransitions, Header
+  layout.js              корневой layout: шрифты, метаданные, Header
   page.js                главная
-  globals.css            Tailwind v4 + дизайн-токены + view-transitions
+  globals.css            Tailwind v4 + дизайн-токены
   error.js               error boundary (клиентский)
   loading.js             индикатор загрузки
   not-found.js           страница 404
@@ -186,6 +186,9 @@ dev.db                   SQLite-база (коммитится, данные т�
   [`layouts/Breadcrumbs.js`](layouts/Breadcrumbs.js:1) + [`components/BreadcrumbsItems.js`](components/BreadcrumbsItems.js:1).
 - **Поиск**: [`components/Search.js`](components/Search.js:1) — клиентская форма, ведущая на `/search?q=…`.
 
+Изображения выводятся через `next/image`: фото карточек в списках грузятся лениво (по умолчанию),
+а главные фото на страницах профилей помечены `priority` — они и есть LCP-элемент страницы.
+
 В [`views/DoctorsList.js`](views/DoctorsList.js:1) ширина окна определяется через
 `useSyncExternalStore` (без состояния и без SSR-рассинхрона): на широких экранах шаг догрузки
 больше, плюс один раз выполняется автоматическая догрузка, защищённая `ref`-флагом. Это убирает
@@ -199,14 +202,6 @@ dev.db                   SQLite-база (коммитится, данные т�
   (`--color-ruby`, `--color-burgundy`, `--color-navy`, `--color-indigo`, `--color-cream`, `--color-dark`).
 - Типографические классы `.t1/.t2/.t3`, `.p1/.p2/.p3`, `.a1`, `.btn`, `.btn-solid` и layout-классы
   `.wrapper`, `.section`, `.link`.
-- Настройку анимаций View Transitions: `::view-transition-group(*)`, `::view-transition-old(*)`,
-  `::view-transition-new(*)` с `animation-duration: 0.6s`. Селектор `*` корректен для псевдоэлементов
-  view-transition (они принимают только `*`, `root` или `<custom-ident>`) и покрывает все
-  динамические имена (`image-*`, `name-*`, `speciality-*`).
-
-Переходы включаются обёрткой `ViewTransitions` из `next-view-transitions` в корневом layout, а имена
-задаются инлайн через `style={{ viewTransitionName: ... }}` в карточках и профилях
-(например, `image-doctor-${id}`, `name-service-${id}`, статические `doctors`/`services`).
 
 ## SEO и метаданные
 

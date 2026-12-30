@@ -1,28 +1,23 @@
-import { Link } from 'next-view-transitions';
+import Image from 'next/image';
 
 export default function ServiceProfile({ service }) {
   return (
     <div className="section">
       <div className='flex flex-col lg:flex-row items-center gap-4 md:gap-8'>
         <div className="lg:w-3/5 flex justify-center">
-          <div
-            className="w-full aspect-3/2 rounded-2xl overflow-hidden shadow-lg"
-            style={{ viewTransitionName: `image-service-${service.id}` }}
-          >
-            <img
-              className="w-full h-full object-cover"
+          <div className="relative w-full aspect-3/2 rounded-2xl overflow-hidden shadow-lg">
+            <Image
+              className="object-cover"
               src={`/img/services/${service.id}/service.png`}
               alt={service.name}
-              fetchPriority="high"
-              loading="eager"
+              fill
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              priority
             />
           </div>
         </div>
         <div className='lg:w-2/5 flex flex-col gap-2' >
-          <h1
-            className="text-indigo t2"
-            style={{ viewTransitionName: `name-service-${service.id}` }}
-          >
+          <h1 className="text-indigo t2">
             {service.name}
           </h1>
           <p

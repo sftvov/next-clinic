@@ -1,38 +1,30 @@
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export default function DoctorCard({ doctor }) {
   return (
-    <article 
+    <article
       id={`doctor-${doctor.id}`}
       className="duration-300 flex flex-col gap-2 xs:gap-4 bg-white rounded-xl p-2 md:p-4 shadow-md hover:shadow-lg scroll-mt-4"
     >
-      
-      <div 
-        className="w-full aspect-2/3 rounded-lg overflow-hidden"
-        style={{ viewTransitionName: `image-doctor-${doctor.id}` }}
-      >
-        <img 
+
+      <div className="relative w-full aspect-2/3 rounded-lg overflow-hidden">
+        <Image
           src={`/img/doctors/${doctor.id}/profile@0.4x.webp`}
-          alt={doctor.name} 
-          className="w-full h-full object-cover"
-          fetchPriority="high"
-          loading="eager"
+          alt={doctor.name}
+          fill
+          sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          className="object-cover"
         />
       </div>
 
       <div className='flex flex-col flex-1'>
-        <h2 
-          className="text-indigo t3"
-          style={{ viewTransitionName: `name-doctor-${doctor.id}` }}
-        >
+        <h2 className="text-indigo t3">
           {doctor.name}
         </h2>
 
         <div className='mt-auto'>
-          <p 
-            className="text-gray-600 p2"
-            style={{ viewTransitionName: `speciality-doctor-${doctor.id}` }}
-          >
+          <p className="text-gray-600 p2">
             {doctor.specialties || 'Специальность не указана'}
           </p>
 
@@ -42,8 +34,8 @@ export default function DoctorCard({ doctor }) {
             </p>
           )}
 
-          <Link 
-            href={`/doctors/${doctor.slug}`} 
+          <Link
+            href={`/doctors/${doctor.slug}`}
             className="btn-solid btn block mt-2"
           >
             Подробнее

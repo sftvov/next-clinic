@@ -1,5 +1,5 @@
 import Breadcrumbs from '@/layouts/Breadcrumbs';
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 
 const breadcrumbs = [
   { label: 'Главная', href: null },
@@ -8,24 +8,22 @@ const breadcrumbs = [
 export default function Home() {
   return(
     <>
-      <Breadcrumbs items={breadcrumbs}/>    
+      <Breadcrumbs items={breadcrumbs}/>
       <div className="wrapper">
         <div className="section">
           <ul className='flex flex-col items-start'>
             <li>
-              <Link 
-                href={`/doctors/`} 
+              <Link
+                href={`/doctors/`}
                 className="link p1"
-                style={{ viewTransitionName: `doctors` }}            
               >
                 Наши врачи
               </Link>
             </li>
             <li>
-              <Link 
-                href={`/services/`} 
+              <Link
+                href={`/services/`}
                 className="link p1"
-                style={{ viewTransitionName: `services` }}
               >
                 Наши услуги
               </Link>

@@ -23,12 +23,6 @@ body {
   background: var(--color-cream);
 }
 
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: 0.6s;
-}
-
 @layer base {
   .t1,
   .t2,

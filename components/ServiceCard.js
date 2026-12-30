@@ -1,31 +1,26 @@
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export default function ServiceCard({ service }) {
   return (
-    <article 
+    <article
       id={`service-${service.id}`}
       className="scroll-mt-4 duration-300 transition-shadow flex flex-col gap-4 bg-white rounded-xl p-4 shadow-md hover:shadow-lg"
     >
       {/* Картинка (квадратная, слева) */}
-      <div 
-        className="overflow-hidden flex items-center w-full"
-      >
-        <img
-          className="w-full aspect-3/2 object-cover rounded-lg"
-          style={{ viewTransitionName: `image-service-${service.id}` }}
+      <div className="relative overflow-hidden w-full aspect-3/2 rounded-lg">
+        <Image
+          className="object-cover"
           src={`/img/services/${service.id}/service.png`}
           alt={service.name}
-          fetchPriority="high"
-          loading="eager"
+          fill
+          sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
 
       {/* Контент */}
       <div className="flex flex-col flex-1">
-        <h3 
-          className="text-indigo t3"
-          style={{ viewTransitionName: `name-service-${service.id}` }}
-        >
+        <h3 className="text-indigo t3">
           <Link href={`/services/${service.slug}`} className="hover:text-ruby transition-colors">
             {service.name}
           </Link>
@@ -38,8 +33,8 @@ export default function ServiceCard({ service }) {
             </p>
           )}
 
-          <Link 
-            href={`/services/${service.slug}`} 
+          <Link
+            href={`/services/${service.slug}`}
             className="btn-solid btn block mt-2"
           >
             Подробнее

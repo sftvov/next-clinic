@@ -1,4 +1,4 @@
-import { Link } from 'next-view-transitions';
+import Image from 'next/image';
 
 export default function DoctorProfile({ doctor }) {
   return (
@@ -7,14 +7,11 @@ export default function DoctorProfile({ doctor }) {
         {/* Информация */}
         <div className="z-1 absolute sm:static bottom-0 flex flex-col flex-1 gap-4 w-full sm:w-auto sm:ml-10 lg:ml-20 xl:ml-40 p-4 sm:p-0 bg-white/80 sm:bg-none rounded-2xl">
           <div className="flex flex-col gap-2">
-            <h1 
-              className="text-indigo t2"
-              style={{ viewTransitionName: `name-doctor-${doctor.id}` }}
-            >
+            <h1 className="text-indigo t2">
               {doctor.name}
             </h1>
 
-            <p className="text-gray-600 p1" style={{ viewTransitionName: `speciality-doctor-${doctor.id}` }}>
+            <p className="text-gray-600 p1">
               {doctor.specialties || 'Специальность не указана'}
             </p>
           </div>
@@ -38,15 +35,14 @@ export default function DoctorProfile({ doctor }) {
           )}
         </div>
         {/* Фото */}
-        <div className="overflow-hidden sm:w-1/4 sm:aspect-2/3 rounded-2xl shadow-lg" style={{ viewTransitionName: `image-doctor-${doctor.id}` }}>
-          <img 
+        <div className="relative overflow-hidden sm:w-1/4 sm:aspect-2/3 rounded-2xl shadow-lg">
+          <Image
             className="w-full max-w-sm sm:max-w-none h-full object-cover"
-            src={`/img/doctors/${doctor.id}/profile@0.6x.webp`} 
-            alt={doctor.name} 
-            width="614"
-            height="922"
-            fetchPriority="high" 
-            loading="eager" 
+            src={`/img/doctors/${doctor.id}/profile@0.6x.webp`}
+            alt={doctor.name}
+            width={614}
+            height={922}
+            priority
           />
         </div>
       </div>

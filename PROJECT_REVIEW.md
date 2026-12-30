@@ -3,63 +3,59 @@
 Незаконченное Next.js 16 (App Router) приложение «клиника» на SQLite (better-sqlite3) + Tailwind v4.
 Разбор проблем по категориям: что сломано сейчас, что мешает продакшену и что просто не доделано.
 
+## ✅ Выполнено
+
+- **Папка `data/` восстановлена, сидинг работает.** `data/doctors.js` и `data/services.js`
+  на месте, экспорты приведены к `doctorsData` / `servicesData`, в услуги добавлены массивы
+  `prices`. Оба скрипта (`scripts/seed-doctors.js`, `scripts/seed-services.js`) проходят
+  с кодом 0, счётчики совпадают с исходной БД (46 услуг, 53 прайса, 32 врача, 25 специальностей).
+  Осталось: `package.json` всё ещё объявляет `"seed": "node scripts/add-new-doctors.js"`,
+  а такого файла нет — `npm run seed` не работает, нужен либо скрипт, либо правка `package.json`.
+- **`dev.db` в git — не проблема.** Данные тестовые, БД коммитится осознанно.
+- **Дубликат `prices.code` устранён.** В БД больше нет повторяющихся кодов.
+
 ## 🔴 Критичные проблемы (ломают работу прямо сейчас)
 
-**1. Отсутствует папка `data/` — скрипты сидирования не запускаются**
-
-`package.json` объявляет `"seed": "node scripts/add-new-doctors.js"`, но файла `scripts/add-new-doctors.js` нет.
-Оба реальных скрипта импортируют отсутствующие модули:
-
-- `scripts/seed-doctors.js` → `../data/doctors.js`
-- `scripts/seed-services.js` → `../data/services.js`
-
-Папки `data/` в репозитории нет вообще. То есть **базу нельзя пересоздать** — при потере `dev.db` проект не восстановить.
-
-**2. `dev.db` закоммичен в git**
-
-`dev.db` отслеживается git (подтверждено `git ls-files`), при этом не в `.gitignore`.
-Бинарная БД в репозитории — источник конфликтов и утечек данных; её нужно генерировать скриптами.
-
-**3. ESLint падает с ошибкой (не только warnings)**
+**1. ESLint падает с ошибкой (не только warnings)**
 
 `npm run lint` завершается с кодом 1 из-за `views/DoctorsList.js:30` — `react-hooks/set-state-in-effect`:
 синхронный `loadMore(3)` внутри `useEffect`. Плюс warning про missing deps. Это блокирует CI.
 
-**4. Битый CSS для view-transitions**
+**2. Битый CSS для view-transitions**
 
 В `app/globals.css` селекторы написаны как regex (`::view-transition-old(image-\d +)`),
 но CSS не поддерживает regex в селекторах. Эти правила никогда не применяются — анимации по сути не настроены.
 
-**5. Опечатка в классах Tailwind**
+**3. Опечатка в классах Tailwind**
 
 В `components/Search.js` — `className="cursor:pointer ..."` вместо `cursor-pointer`. Невалидный класс.
 
 ## 🟠 Проблемы архитектуры / продакшена
 
-**6. Открытие/закрытие БД на каждый запрос**
+**4. Открытие/закрытие БД на каждый запрос**
 
 `new Database(...)` + `db.close()` повторяется в каждой странице и экшене:
 `app/services/page.js`, `app/services/[slug]/page.js`, `app/doctors/page.js`,
 `app/search/page.js`, в обоих `actions/*.js`. Нет единого модуля доступа к данным,
 нет повторного использования соединения, нет кэша. Стоит вынести в `lib/db.js`.
 
-**7. `better-sqlite3` + `generateStaticParams` = проблемы деплоя**
+**5. `better-sqlite3` + `generateStaticParams` = проблемы деплоя**
 
 `app/services/[slug]/page.js` и `app/doctors/[slug]/page.js` читают SQLite **на этапе сборки**.
 На Vercel (бессерверная среда) нативный модуль и файловая БД работают плохо, а страницы
 становятся статикой — новые записи в БД не появятся без ребилда.
 
-**8. Хардкод пути к БД**
+**6. Хардкод пути к БД**
 
 `path.join(process.cwd(), 'dev.db')` продублирован везде. Нужен конфиг/переменная окружения.
 
-**9. Дублирование SQL**
+**7. Дублирование SQL**
 
 Огромный запрос «врачи со специальностями и ценами» скопирован минимум в 4 местах:
 `app/doctors/page.js`, `app/doctors/actions/getDoctors.js`, `app/search/page.js`,
 `app/doctors/[slug]/page.js`. Нужно вынести в общий репозиторий/слой запросов.
 
-**10. Нет валидации, обработки ошибок, loading/error UI**
+**8. Нет валидации, обработки ошибок, loading/error UI**
 
 Нет `error.js`, `loading.js`, `not-found.js`. Несуществующий slug возвращает голый
 `<div>Услуга не найдена</div>` без вёрстки (`app/services/[slug]/page.js`).
@@ -67,25 +63,25 @@
 
 ## 🟡 SEO и качество
 
-**11. Нет никаких метаданных.**
+**9. Нет никаких метаданных.**
 
 В `app/layout.js` отсутствует `export const metadata` (title, description, openGraph).
 Для клиники это критично. Нет `metadata` в страницах-профилях (врач/услуга),
 нет `sitemap.js`, `robots.js`, canonical.
 
-**12. Производительность картинок.**
+**10. Производительность картинок.**
 
 Везде `<img>` вместо `next/image` (5 warning'ов ESLint), при этом **всем** карточкам
 проставлены `loading="eager"` + `fetchPriority="high"`
 (`components/DoctorCard.js`, `components/ServiceCard.js`) — это вредит LCP, а не помогает.
 
-**13. Незавершённый поиск.**
+**11. Незавершённый поиск.**
 
 `app/search/page.js` — `LIKE '%...%'` без экранирования `%`/`_`, без пагинации,
 без подсветки; ищет только по `name`, не по специальностям/коду. Плюс `ORDER BY d.id`
 вместо релевантности.
 
-**14. Отладочная страница в продакшене.**
+**12. Отладочная страница в продакшене.**
 
 `app/sql-test/page.js` — «🧪 SQL Тестирование» с дампами таблиц, доступна всем.
 Нужно удалить или закрыть.
@@ -101,16 +97,15 @@
 - `README.md` — дефолтный от create-next-app, не описывает проект/запуск/сидинг.
 - В doctor-запросах `'' AS description` (`app/doctors/[slug]/page.js`) — заглушка,
   значит блок «О враче» не работает.
-- В БД дубликат `prices.code` (`B01.029.001` встречается дважды) — нет `UNIQUE` на код.
 - `eslint.config.mjs` — дефолт, нет строгих правил.
 - Нет тестов, нет CI-конфига.
 
 ## Приоритеты, что чинить первым
 
-1. Вернуть/создать `data/*.js` и `scripts/add-new-doctors.js` → сделать сидинг воспроизводимым.
-2. Убрать `dev.db` из git, добавить в `.gitignore`.
-3. Починить `useEffect` в `DoctorsList` (убрать ошибку линтера).
-4. Вынести доступ к БД в `lib/db.js` и общие запросы в слой данных.
-5. Добавить `metadata`, `not-found`, `error`, 404-статусы.
-6. Починить CSS view-transitions и опечатку `cursor-pointer`.
-7. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).
+1. Закрыть хвост по сидингу: `package.json` `"seed"` ссылается на отсутствующий
+   `scripts/add-new-doctors.js` — создать файл или поправить команду.
+2. Починить `useEffect` в `DoctorsList` (убрать ошибку линтера).
+3. Вынести доступ к БД в `lib/db.js` и общие запросы в слой данных.
+4. Добавить `metadata`, `not-found`, `error`, 404-статусы.
+5. Починить CSS view-transitions и опечатку `cursor-pointer`.
+6. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).

@@ -1,11 +1,25 @@
-export const services = [
+export const servicesData = [
   {
     id: 1,
     slug: 'priem-endokrinologa-pervichnyj',
     name: 'Прием (осмотр, консультация) врача-эндокринолога первичный',
     enName: 'Primary endocrinologist consultation',
     description: 'Первичная консультация эндокринолога: сбор анамнеза, осмотр, назначение обследований при нарушениях гормонального фона, сахарном диабете, заболеваниях щитовидной железы.',
-    imagePrompt: 'thyroid gland, hormones, endocrine system, doctor and patient consultation'
+    imagePrompt: 'thyroid gland, hormones, endocrine system, doctor and patient consultation',
+    prices: [
+      {
+        name: 'Прием эндокринолога (лечебно-диагностический)',
+        code: 'B01.058.001',
+        price: 2500,
+        specialty: ['эндокринолог'],
+      },
+      {
+        name: 'Прием эндокринолога (повторный)',
+        code: 'B01.058.002',
+        price: 2000,
+        specialty: ['эндокринолог'],
+      },
+    ],
   },
   {
     id: 2,
@@ -13,7 +27,15 @@ export const services = [
     name: 'УЗИ щитовидной железы и паращитовидных желез',
     enName: 'Thyroid and parathyroid ultrasound',
     description: 'Ультразвуковое исследование щитовидной и паращитовидных желез для диагностики узловых образований, тиреоидита, диффузных изменений.',
-    imagePrompt: 'ultrasound neck, thyroid gland, sonography, medical diagnostic equipment'
+    imagePrompt: 'ultrasound neck, thyroid gland, sonography, medical diagnostic equipment',
+    prices: [
+      {
+        name: 'УЗИ щитовидной железы',
+        code: 'A04.16.001',
+        price: 1800,
+        specialty: ['эндокринолог'],
+      },
+    ],
   },
   {
     id: 3,
@@ -21,7 +43,21 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-офтальмолога первичный',
     enName: 'Primary ophthalmologist consultation',
     description: 'Комплексная диагностика зрения: проверка остроты, подбор очков, измерение внутриглазного давления, осмотр глазного дна.',
-    imagePrompt: 'eye examination, ophthalmologist, vision test, Snellen chart, eye care'
+    imagePrompt: 'eye examination, ophthalmologist, vision test, Snellen chart, eye care',
+    prices: [
+      {
+        name: 'Прием офтальмолога (диагностический)',
+        code: 'B01.029.001',
+        price: 2200,
+        specialty: ['офтальмолог'],
+      },
+      {
+        name: 'Прием офтальмолога (повторный)',
+        code: 'B01.029.002',
+        price: 1800,
+        specialty: ['офтальмолог'],
+      },
+    ],
   },
   {
     id: 4,
@@ -29,7 +65,15 @@ export const services = [
     name: 'Детский прием офтальмолога (осмотр, консультация)',
     enName: 'Pediatric ophthalmologist consultation',
     description: 'Осмотр детского офтальмолога: проверка зрения у детей, диагностика косоглазия, амблиопии, спазма аккомодации, подбор очков.',
-    imagePrompt: 'child eye exam, pediatric ophthalmology, kids vision test, strabismus'
+    imagePrompt: 'child eye exam, pediatric ophthalmology, kids vision test, strabismus',
+    prices: [
+      {
+        name: 'Прием детского офтальмолога',
+        code: 'B01.029.003',
+        price: 2300,
+        specialty: ['детский офтальмолог'],
+      },
+    ],
   },
   {
     id: 5,
@@ -37,7 +81,15 @@ export const services = [
     name: 'Диагностика и лечение близорукости (миопии)',
     enName: 'Myopia diagnosis and treatment',
     description: 'Комплексная программа диагностики и лечения близорукости у детей и взрослых (аппаратное лечение, подбор линз).',
-    imagePrompt: 'myopia, nearsightedness, eye focus, glasses, vision correction'
+    imagePrompt: 'myopia, nearsightedness, eye focus, glasses, vision correction',
+    prices: [
+      {
+        name: 'Аппаратное лечение миопии (1 курс)',
+        code: 'A23.29.001',
+        price: 3500,
+        specialty: ['офтальмолог', 'детский офтальмолог'],
+      },
+    ],
   },
   {
     id: 6,
@@ -45,7 +97,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-хирурга первичный',
     enName: 'Primary surgeon consultation',
     description: 'Консультация хирурга: осмотр, диагностика хирургических патологий, решение вопроса об операции, подготовка к вмешательству.',
-    imagePrompt: 'surgery consultation, surgical instruments, scalpel, doctor and patient'
+    imagePrompt: 'surgery consultation, surgical instruments, scalpel, doctor and patient',
+    prices: [
+      {
+        name: 'Прием хирурга',
+        code: 'B01.003.001',
+        price: 2000,
+        specialty: ['хирург'],
+      },
+    ],
   },
   {
     id: 7,
@@ -53,7 +113,21 @@ export const services = [
     name: 'Удаление доброкачественных новообразований кожи',
     enName: 'Benign skin lesion removal',
     description: 'Хирургическое удаление папиллом, родинок, липом, атером, фибром с гистологическим исследованием.',
-    imagePrompt: 'skin lesion removal, dermatology surgery, mole removal, skin care'
+    imagePrompt: 'skin lesion removal, dermatology surgery, mole removal, skin care',
+    prices: [
+      {
+        name: 'Удаление новообразования 1 кат. сложности',
+        code: 'A16.01.017',
+        price: 5000,
+        specialty: ['хирург', 'дерматолог'],
+      },
+      {
+        name: 'Удаление новообразования 2 кат. сложности',
+        code: 'A16.01.018',
+        price: 8000,
+        specialty: ['хирург', 'дерматолог'],
+      },
+    ],
   },
   {
     id: 8,
@@ -61,7 +135,15 @@ export const services = [
     name: 'Первичный прием травматолога-ортопеда',
     enName: 'Primary traumatologist-orthopedist consultation',
     description: 'Осмотр, диагностика заболеваний опорно-двигательного аппарата, плоскостопия, сколиоза, артроза, последствий травм.',
-    imagePrompt: 'orthopedics, bones, joints, trauma, musculoskeletal system'
+    imagePrompt: 'orthopedics, bones, joints, trauma, musculoskeletal system',
+    prices: [
+      {
+        name: 'Прием травматолога-ортопеда',
+        code: 'B01.002.001',
+        price: 2300,
+        specialty: ['травматолог-ортопед'],
+      },
+    ],
   },
   {
     id: 9,
@@ -69,7 +151,15 @@ export const services = [
     name: 'Плазмаферез (терапевтический)',
     enName: 'Therapeutic plasmapheresis',
     description: 'Аппаратное очищение крови от токсинов, аутоиммунных комплексов. Применяется в неврологии, дерматологии, гинекологии, терапии.',
-    imagePrompt: 'plasmapheresis, blood purification, plasma exchange, medical device'
+    imagePrompt: 'plasmapheresis, blood purification, plasma exchange, medical device',
+    prices: [
+      {
+        name: 'Плазмаферез (1 сеанс)',
+        code: 'A23.30.005',
+        price: 6500,
+        specialty: ['терапевт', 'гинеколог', 'невролог', 'дерматолог'],
+      },
+    ],
   },
   {
     id: 10,
@@ -77,7 +167,21 @@ export const services = [
     name: 'Педиатр (осмотр, консультация) первичный',
     enName: 'Primary pediatrician consultation',
     description: 'Профилактический и лечебный осмотр ребенка педиатром, оценка физического развития, назначение лечения.',
-    imagePrompt: 'pediatrician, child health check, stethoscope, kids doctor'
+    imagePrompt: 'pediatrician, child health check, stethoscope, kids doctor',
+    prices: [
+      {
+        name: 'Прием педиатра',
+        code: 'B01.001.001',
+        price: 2100,
+        specialty: ['педиатр'],
+      },
+      {
+        name: 'Прием педиатра (повторный)',
+        code: 'B01.001.002',
+        price: 1600,
+        specialty: ['педиатр'],
+      },
+    ],
   },
   {
     id: 11,
@@ -85,7 +189,15 @@ export const services = [
     name: 'Осмотр неонатолога (прием новорожденного)',
     enName: 'Neonatologist consultation for newborns',
     description: 'Осмотр новорожденного ребенка неонатологом на дому или в клинике. Оценка рефлексов, состояния пупочной ранки, кожи.',
-    imagePrompt: 'newborn baby, neonatologist, infant health check, baby examination'
+    imagePrompt: 'newborn baby, neonatologist, infant health check, baby examination',
+    prices: [
+      {
+        name: 'Прием неонатолога (патронаж)',
+        code: 'B01.001.003',
+        price: 3000,
+        specialty: ['неонатолог'],
+      },
+    ],
   },
   {
     id: 12,
@@ -93,7 +205,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-кардиолога',
     enName: 'Cardiologist consultation',
     description: 'Консультация кардиолога: диагностика и лечение заболеваний сердечно-сосудистой системы (гипертония, ИБС, аритмии).',
-    imagePrompt: 'heart, cardiologist, stethoscope, ECG, cardiovascular health'
+    imagePrompt: 'heart, cardiologist, stethoscope, ECG, cardiovascular health',
+    prices: [
+      {
+        name: 'Прием кардиолога',
+        code: 'B01.020.001',
+        price: 2600,
+        specialty: ['кардиолог'],
+      },
+    ],
   },
   {
     id: 13,
@@ -101,7 +221,15 @@ export const services = [
     name: 'Электрокардиография (ЭКГ) с расшифровкой',
     enName: 'Electrocardiography (ECG) with interpretation',
     description: 'Запись ЭКГ в 12 отведениях с расшифровкой и заключением врача-кардиолога или терапевта.',
-    imagePrompt: 'electrocardiogram, ECG, heart rhythm, cardiac monitor, heart waves'
+    imagePrompt: 'electrocardiogram, ECG, heart rhythm, cardiac monitor, heart waves',
+    prices: [
+      {
+        name: 'ЭКГ',
+        code: 'A05.10.002',
+        price: 1200,
+        specialty: ['кардиолог', 'терапевт'],
+      },
+    ],
   },
   {
     id: 14,
@@ -109,7 +237,15 @@ export const services = [
     name: 'Холтеровское мониторирование ЭКГ',
     enName: 'Holter ECG monitoring',
     description: 'Суточное мониторирование ЭКГ для выявления скрытых нарушений ритма и ишемии миокарда.',
-    imagePrompt: 'Holter monitor, 24-hour ECG, portable cardiac monitor, heart monitoring'
+    imagePrompt: 'Holter monitor, 24-hour ECG, portable cardiac monitor, heart monitoring',
+    prices: [
+      {
+        name: 'Холтер ЭКГ (24 часа)',
+        code: 'A05.10.004',
+        price: 3800,
+        specialty: ['кардиолог'],
+      },
+    ],
   },
   {
     id: 15,
@@ -117,7 +253,15 @@ export const services = [
     name: 'Прием терапевта (осмотр, консультация) первичный',
     enName: 'Primary physician consultation',
     description: 'Первичная консультация терапевта: диагностика заболеваний внутренних органов, назначение обследований, выдача справок.',
-    imagePrompt: 'general physician, medical consultation, stethoscope, doctor visit'
+    imagePrompt: 'general physician, medical consultation, stethoscope, doctor visit',
+    prices: [
+      {
+        name: 'Прием терапевта',
+        code: 'B01.047.001',
+        price: 2200,
+        specialty: ['терапевт'],
+      },
+    ],
   },
   {
     id: 16,
@@ -125,7 +269,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-гинеколога',
     enName: 'Gynecologist consultation',
     description: 'Гинекологический осмотр, кольпоскопия, взятие мазков, диагностика и лечение заболеваний женской половой сферы.',
-    imagePrompt: 'gynecology, women\'s health, pelvic exam, reproductive health'
+    imagePrompt: 'gynecology, women\'s health, pelvic exam, reproductive health',
+    prices: [
+      {
+        name: 'Прием гинеколога',
+        code: 'B01.023.001',
+        price: 2400,
+        specialty: ['гинеколог'],
+      },
+    ],
   },
   {
     id: 17,
@@ -133,7 +285,15 @@ export const services = [
     name: 'Кольпоскопия',
     enName: 'Colposcopy',
     description: 'Осмотр шейки матки под микроскопом для диагностики эрозии, дисплазии, предраковых состояний.',
-    imagePrompt: 'colposcopy, cervix examination, gynecological procedure, colposcope'
+    imagePrompt: 'colposcopy, cervix examination, gynecological procedure, colposcope',
+    prices: [
+      {
+        name: 'Видеокольпоскопия',
+        code: 'A03.23.001',
+        price: 1800,
+        specialty: ['гинеколог'],
+      },
+    ],
   },
   {
     id: 18,
@@ -141,7 +301,15 @@ export const services = [
     name: 'УЗИ органов малого таза (гинекологическое)',
     enName: 'Pelvic ultrasound (gynecological)',
     description: 'УЗИ матки, яичников, маточных труб для диагностики миомы, эндометриоза, кист, воспалительных процессов.',
-    imagePrompt: 'pelvic ultrasound, gynecology, uterus, ovaries, diagnostic ultrasound'
+    imagePrompt: 'pelvic ultrasound, gynecology, uterus, ovaries, diagnostic ultrasound',
+    prices: [
+      {
+        name: 'УЗИ органов малого таза',
+        code: 'A04.20.001',
+        price: 2000,
+        specialty: ['гинеколог'],
+      },
+    ],
   },
   {
     id: 19,
@@ -149,7 +317,15 @@ export const services = [
     name: 'Прием акушера (наблюдение беременности)',
     enName: 'Obstetrician consultation (pregnancy care)',
     description: 'Консультация акушера-гинеколога по ведению беременности, расчет срока, назначение скринингов.',
-    imagePrompt: 'pregnancy care, obstetrician, prenatal checkup, ultrasound, maternity'
+    imagePrompt: 'pregnancy care, obstetrician, prenatal checkup, ultrasound, maternity',
+    prices: [
+      {
+        name: 'Прием акушера (беременность)',
+        code: 'B01.023.002',
+        price: 2700,
+        specialty: ['акушер'],
+      },
+    ],
   },
   {
     id: 20,
@@ -157,7 +333,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-невролога',
     enName: 'Neurologist consultation',
     description: 'Консультация невролога: диагностика головных болей, головокружений, остеохондроза, невритов, нарушений памяти.',
-    imagePrompt: 'neurology, brain, nervous system, headache, neurological exam'
+    imagePrompt: 'neurology, brain, nervous system, headache, neurological exam',
+    prices: [
+      {
+        name: 'Прием невролога',
+        code: 'B01.027.001',
+        price: 2500,
+        specialty: ['невролог'],
+      },
+    ],
   },
   {
     id: 21,
@@ -165,7 +349,15 @@ export const services = [
     name: 'Электроэнцефалография (ЭЭГ)',
     enName: 'Electroencephalography (EEG)',
     description: 'Исследование биоэлектрической активности головного мозга, используется при эпилепсии, нарушениях сна, задержках развития.',
-    imagePrompt: 'EEG, brain waves, electroencephalogram, neurology, brain activity'
+    imagePrompt: 'EEG, brain waves, electroencephalogram, neurology, brain activity',
+    prices: [
+      {
+        name: 'ЭЭГ',
+        code: 'A05.08.001',
+        price: 2900,
+        specialty: ['невролог', 'психиатр'],
+      },
+    ],
   },
   {
     id: 22,
@@ -173,7 +365,15 @@ export const services = [
     name: 'Дуплексное сканирование брахиоцефальных артерий (УЗДГ БЦА)',
     enName: 'Brachiocephalic artery duplex scan',
     description: 'Ультразвуковая диагностика сосудов шеи и головы для оценки кровотока, выявления стенозов, атеросклероза.',
-    imagePrompt: 'doppler ultrasound, neck vessels, brachiocephalic arteries, blood flow'
+    imagePrompt: 'doppler ultrasound, neck vessels, brachiocephalic arteries, blood flow',
+    prices: [
+      {
+        name: 'УЗДГ БЦА',
+        code: 'A04.06.004',
+        price: 2600,
+        specialty: ['невролог'],
+      },
+    ],
   },
   {
     id: 23,
@@ -181,7 +381,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-дерматолога',
     enName: 'Dermatologist consultation',
     description: 'Диагностика и лечение кожных заболеваний: дерматиты, псориаз, экзема, грибковые инфекции, акне.',
-    imagePrompt: 'dermatology, skin examination, dermatologist, skin health'
+    imagePrompt: 'dermatology, skin examination, dermatologist, skin health',
+    prices: [
+      {
+        name: 'Прием дерматолога',
+        code: 'B01.014.001',
+        price: 2200,
+        specialty: ['дерматолог'],
+      },
+    ],
   },
   {
     id: 24,
@@ -189,7 +397,21 @@ export const services = [
     name: 'Дерматоскопия новообразований кожи',
     enName: 'Dermatoscopy of skin lesions',
     description: 'Исследование родинок и пигментных образований с помощью дерматоскопа для ранней диагностики меланомы.',
-    imagePrompt: 'dermatoscopy, mole examination, melanoma screening, skin cancer detection'
+    imagePrompt: 'dermatoscopy, mole examination, melanoma screening, skin cancer detection',
+    prices: [
+      {
+        name: 'Дерматоскопия (1 элемент)',
+        code: 'A03.01.001',
+        price: 1200,
+        specialty: ['дерматолог', 'онколог'],
+      },
+      {
+        name: 'Дерматоскопия (панорамная)',
+        code: 'A03.01.002',
+        price: 3500,
+        specialty: ['дерматолог', 'онколог'],
+      },
+    ],
   },
   {
     id: 25,
@@ -197,7 +419,15 @@ export const services = [
     name: 'Прием врача-косметолога (консультация)',
     enName: 'Cosmetologist consultation',
     description: 'Консультация косметолога: оценка состояния кожи, разработка программы ухода, рекомендации по инъекционным методикам.',
-    imagePrompt: 'cosmetology, skincare, facial treatment, beauty care, skin analysis'
+    imagePrompt: 'cosmetology, skincare, facial treatment, beauty care, skin analysis',
+    prices: [
+      {
+        name: 'Консультация косметолога',
+        code: 'B01.014.003',
+        price: 1500,
+        specialty: ['косметолог'],
+      },
+    ],
   },
   {
     id: 26,
@@ -205,7 +435,15 @@ export const services = [
     name: 'Чистка лица (комбинированная)',
     enName: 'Facial cleansing (combined)',
     description: 'Комбинированная чистка лица (ручная + аппаратная) для глубокого очищения пор, удаления комедонов.',
-    imagePrompt: 'facial cleansing, skin cleaning, comedone removal, dermatology treatment'
+    imagePrompt: 'facial cleansing, skin cleaning, comedone removal, dermatology treatment',
+    prices: [
+      {
+        name: 'Чистка лица',
+        code: 'A16.01.001',
+        price: 4000,
+        specialty: ['дерматолог', 'косметолог'],
+      },
+    ],
   },
   {
     id: 27,
@@ -213,7 +451,15 @@ export const services = [
     name: 'Биоревитализация кожи лица',
     enName: 'Facial biorevitalization',
     description: 'Инъекционная процедура введения гиалуроновой кислоты для увлажнения, омоложения и улучшения тонуса кожи.',
-    imagePrompt: 'biorevitalization, hyaluronic acid, injection therapy, skin rejuvenation'
+    imagePrompt: 'biorevitalization, hyaluronic acid, injection therapy, skin rejuvenation',
+    prices: [
+      {
+        name: 'Биоревитализация (1 пр.)',
+        code: 'A16.01.002',
+        price: 15000,
+        specialty: ['косметолог'],
+      },
+    ],
   },
   {
     id: 28,
@@ -221,7 +467,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-уролога',
     enName: 'Urologist consultation',
     description: 'Консультация уролога: диагностика и лечение заболеваний мочеполовой системы у мужчин и женщин (цистит, простатит, МКБ).',
-    imagePrompt: 'urology, urinary tract, kidney, bladder, prostate, men\'s health'
+    imagePrompt: 'urology, urinary tract, kidney, bladder, prostate, men\'s health',
+    prices: [
+      {
+        name: 'Прием уролога',
+        code: 'B01.048.001',
+        price: 2400,
+        specialty: ['уролог'],
+      },
+    ],
   },
   {
     id: 29,
@@ -229,7 +483,15 @@ export const services = [
     name: 'УЗИ мочевого пузыря с определением остаточной мочи',
     enName: 'Bladder ultrasound with residual urine measurement',
     description: 'Ультразвуковая диагностика мочевого пузыря, оценка объема, выявление камней, опухолей, патологий стенок.',
-    imagePrompt: 'bladder ultrasound, urinary system, urology, diagnostic ultrasound'
+    imagePrompt: 'bladder ultrasound, urinary system, urology, diagnostic ultrasound',
+    prices: [
+      {
+        name: 'УЗИ мочевого пузыря',
+        code: 'A04.28.001',
+        price: 1700,
+        specialty: ['уролог'],
+      },
+    ],
   },
   {
     id: 30,
@@ -237,7 +499,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-андролога',
     enName: 'Andrologist consultation',
     description: 'Консультация андролога: диагностика мужского бесплодия, эректильной дисфункции, гипогонадизма, возрастной андрогенодефицит.',
-    imagePrompt: 'andrology, men\'s health, male infertility, reproductive health'
+    imagePrompt: 'andrology, men\'s health, male infertility, reproductive health',
+    prices: [
+      {
+        name: 'Прием андролога',
+        code: 'B01.048.002',
+        price: 2600,
+        specialty: ['андролог'],
+      },
+    ],
   },
   {
     id: 31,
@@ -245,7 +515,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-психиатра',
     enName: 'Psychiatrist consultation',
     description: 'Консультация психиатра: диагностика депрессий, тревожных расстройств, панических атак, нарушений сна, психозов.',
-    imagePrompt: 'psychiatry, mental health, brain, psychotherapy, psychological care'
+    imagePrompt: 'psychiatry, mental health, brain, psychotherapy, psychological care',
+    prices: [
+      {
+        name: 'Прием психиатра',
+        code: 'B01.037.001',
+        price: 3500,
+        specialty: ['психиатр'],
+      },
+    ],
   },
   {
     id: 32,
@@ -253,7 +531,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-психотерапевта',
     enName: 'Psychotherapist consultation',
     description: 'Консультация психотерапевта: терапия неврозов, фобий, зависимостей, психосоматических расстройств, семейная терапия.',
-    imagePrompt: 'psychotherapy, counseling, mental health, talk therapy, healing'
+    imagePrompt: 'psychotherapy, counseling, mental health, talk therapy, healing',
+    prices: [
+      {
+        name: 'Прием психотерапевта (1 час)',
+        code: 'B01.037.002',
+        price: 4000,
+        specialty: ['психотерапевт'],
+      },
+    ],
   },
   {
     id: 33,
@@ -261,7 +547,15 @@ export const services = [
     name: 'Тест СМОЛ (стандартизированный многофакторный опросник личности)',
     enName: 'SMOL personality test',
     description: 'Психологическое тестирование личности для диагностики акцентуаций, депрессии, тревожности.',
-    imagePrompt: 'psychological testing, personality assessment, mental health evaluation, questionnaire'
+    imagePrompt: 'psychological testing, personality assessment, mental health evaluation, questionnaire',
+    prices: [
+      {
+        name: 'СМОЛ (тестирование)',
+        code: 'A23.37.001',
+        price: 1800,
+        specialty: ['психиатр', 'психотерапевт'],
+      },
+    ],
   },
   {
     id: 34,
@@ -269,7 +563,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-гастроэнтеролога',
     enName: 'Gastroenterologist consultation',
     description: 'Консультация гастроэнтеролога: диагностика и лечение гастрита, язвы, панкреатита, холецистита, СРК.',
-    imagePrompt: 'gastroenterology, stomach, digestion, intestine, gastrointestinal health'
+    imagePrompt: 'gastroenterology, stomach, digestion, intestine, gastrointestinal health',
+    prices: [
+      {
+        name: 'Прием гастроэнтеролога',
+        code: 'B01.019.001',
+        price: 2500,
+        specialty: ['гастроэнтеролог'],
+      },
+    ],
   },
   {
     id: 35,
@@ -277,7 +579,21 @@ export const services = [
     name: 'Эзофагогастродуоденоскопия (ЭГДС/ФГДС)',
     enName: 'Esophagogastroduodenoscopy (EGD)',
     description: 'Осмотр пищевода, желудка, 12-перстной кишки эндоскопом для диагностики гастрита, язвы, рефлюкса, полипов.',
-    imagePrompt: 'endoscopy, EGD, stomach examination, gastroenterology, esophagoscopy'
+    imagePrompt: 'endoscopy, EGD, stomach examination, gastroenterology, esophagoscopy',
+    prices: [
+      {
+        name: 'ФГДС (диагностическая)',
+        code: 'A04.19.001',
+        price: 3200,
+        specialty: ['гастроэнтеролог'],
+      },
+      {
+        name: 'ФГДС с биопсией',
+        code: 'A04.19.002',
+        price: 4500,
+        specialty: ['гастроэнтеролог'],
+      },
+    ],
   },
   {
     id: 36,
@@ -285,7 +601,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-ревматолога',
     enName: 'Rheumatologist consultation',
     description: 'Консультация ревматолога: диагностика аутоиммунных заболеваний, артритов, артрозов, системной красной волчанки.',
-    imagePrompt: 'rheumatology, arthritis, autoimmune disease, joints, inflammation'
+    imagePrompt: 'rheumatology, arthritis, autoimmune disease, joints, inflammation',
+    prices: [
+      {
+        name: 'Прием ревматолога',
+        code: 'B01.043.001',
+        price: 2700,
+        specialty: ['ревматолог'],
+      },
+    ],
   },
   {
     id: 37,
@@ -293,7 +617,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-пульмонолога',
     enName: 'Pulmonologist consultation',
     description: 'Консультация пульмонолога: диагностика заболеваний дыхательной системы (бронхит, пневмония, астма, ХОБЛ).',
-    imagePrompt: 'pulmonology, lungs, respiratory system, breathing, asthma treatment'
+    imagePrompt: 'pulmonology, lungs, respiratory system, breathing, asthma treatment',
+    prices: [
+      {
+        name: 'Прием пульмонолога',
+        code: 'B01.042.001',
+        price: 2500,
+        specialty: ['пульмонолог'],
+      },
+    ],
   },
   {
     id: 38,
@@ -301,7 +633,15 @@ export const services = [
     name: 'Спирография (исследование функции внешнего дыхания)',
     enName: 'Spirometry (lung function test)',
     description: 'Оценка функции дыхания для диагностики бронхиальной астмы, ХОБЛ, контроля лечения.',
-    imagePrompt: 'spirometry, lung function test, breathing test, respiratory diagnosis'
+    imagePrompt: 'spirometry, lung function test, breathing test, respiratory diagnosis',
+    prices: [
+      {
+        name: 'Спирография с пробой',
+        code: 'A05.09.001',
+        price: 1500,
+        specialty: ['терапевт', 'пульмонолог'],
+      },
+    ],
   },
   {
     id: 39,
@@ -309,7 +649,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) аллерголога-иммунолога',
     enName: 'Allergologist-immunologist consultation',
     description: 'Консультация аллерголога: диагностика аллергий, подбор лечения, иммунокоррекция, проведение аллергопроб.',
-    imagePrompt: 'allergology, immunology, allergy testing, immune system, treatment'
+    imagePrompt: 'allergology, immunology, allergy testing, immune system, treatment',
+    prices: [
+      {
+        name: 'Прием аллерголога-иммунолога',
+        code: 'B01.041.001',
+        price: 2700,
+        specialty: ['аллерголог-иммунолог'],
+      },
+    ],
   },
   {
     id: 40,
@@ -317,7 +665,15 @@ export const services = [
     name: 'Проведение кожных аллергопроб (скарификационных)',
     enName: 'Skin allergy testing',
     description: 'Кожные пробы для выявления аллергенов (бытовые, эпидермальные, пыльцевые, пищевые).',
-    imagePrompt: 'allergy skin test, allergen testing, skin prick test, immunology'
+    imagePrompt: 'allergy skin test, allergen testing, skin prick test, immunology',
+    prices: [
+      {
+        name: 'Проба с аллергеном (1 шт.)',
+        code: 'A09.05.001',
+        price: 400,
+        specialty: ['аллерголог-иммунолог'],
+      },
+    ],
   },
   {
     id: 41,
@@ -325,7 +681,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) врача-онколога',
     enName: 'Oncologist consultation',
     description: 'Консультация онколога: диагностика онкологических заболеваний, подбор лечения, наблюдение после терапии.',
-    imagePrompt: 'oncology, cancer care, tumor, diagnosis, medical treatment'
+    imagePrompt: 'oncology, cancer care, tumor, diagnosis, medical treatment',
+    prices: [
+      {
+        name: 'Прием онколога',
+        code: 'B01.034.001',
+        price: 3500,
+        specialty: ['онколог'],
+      },
+    ],
   },
   {
     id: 42,
@@ -333,7 +697,15 @@ export const services = [
     name: 'Пункционная биопсия под контролем УЗИ',
     enName: 'Ultrasound-guided biopsy',
     description: 'Забор биологического материала (щитовидная железа, молочная железа, печень, лимфоузлы) для гистологии.',
-    imagePrompt: 'ultrasound biopsy, needle biopsy, tissue sampling, histology'
+    imagePrompt: 'ultrasound biopsy, needle biopsy, tissue sampling, histology',
+    prices: [
+      {
+        name: 'Биопсия (1 участок)',
+        code: 'A16.01.003',
+        price: 5500,
+        specialty: ['хирург', 'онколог'],
+      },
+    ],
   },
   {
     id: 43,
@@ -341,7 +713,21 @@ export const services = [
     name: 'Консультация диетолога (индивидуальный план питания)',
     enName: 'Dietitian consultation (individual nutrition plan)',
     description: 'Составление индивидуального плана питания на основе анализов и целей: снижение веса, набор массы, коррекция состояний.',
-    imagePrompt: 'dietitian, nutrition plan, healthy eating, vegetables, balanced diet'
+    imagePrompt: 'dietitian, nutrition plan, healthy eating, vegetables, balanced diet',
+    prices: [
+      {
+        name: 'Консультация диетолога (первичная)',
+        code: 'B01.016.001',
+        price: 2500,
+        specialty: ['диетолог'],
+      },
+      {
+        name: 'Составление плана питания (на 7 дней)',
+        code: 'A23.16.001',
+        price: 3000,
+        specialty: ['диетолог'],
+      },
+    ],
   },
   {
     id: 44,
@@ -349,7 +735,15 @@ export const services = [
     name: 'Прием (осмотр, консультация) дерматовенеролога',
     enName: 'Dermatovenerologist consultation',
     description: 'Консультация дерматовенеролога: диагностика и лечение кожных заболеваний, ИППП, сифилиса, гонореи.',
-    imagePrompt: 'dermatovenerology, skin diseases, venereology, sexual health'
+    imagePrompt: 'dermatovenerology, skin diseases, venereology, sexual health',
+    prices: [
+      {
+        name: 'Прием дерматовенеролога',
+        code: 'B01.014.002',
+        price: 2300,
+        specialty: ['дерматовенеролог'],
+      },
+    ],
   },
   {
     id: 45,
@@ -357,7 +751,15 @@ export const services = [
     name: 'Проверка остроты зрения (скиаскопия, авторефрактометрия)',
     enName: 'Vision acuity test (skiascopy, autorefractometry)',
     description: 'Диагностика остроты зрения для подбора очков и контактных линз для взрослых и детей.',
-    imagePrompt: 'vision test, eye exam, autorefractometer, glasses prescription'
+    imagePrompt: 'vision test, eye exam, autorefractometer, glasses prescription',
+    prices: [
+      {
+        name: 'Авторефрактометрия',
+        code: 'A03.29.001',
+        price: 800,
+        specialty: ['офтальмолог', 'детский офтальмолог'],
+      },
+    ],
   },
   {
     id: 46,
@@ -365,6 +767,14 @@ export const services = [
     name: 'Вакцинация (проведение прививок) взрослым и детям',
     enName: 'Vaccination for adults and children',
     description: 'Консультация и проведение вакцинации против гриппа, пневмококка, гепатита, клещевого энцефалита и др. под контролем врача.',
-    imagePrompt: 'vaccination, vaccine, immunization, syringe, preventive care'
+    imagePrompt: 'vaccination, vaccine, immunization, syringe, preventive care',
+    prices: [
+      {
+        name: 'Прививка (вакцинация) без стоимости препарата',
+        code: 'A19.30.001',
+        price: 1200,
+        specialty: ['педиатр', 'терапевт'],
+      },
+    ],
   },
 ];

@@ -1,4 +1,4 @@
-export const doctors = [
+export const doctorsData = [
   {
     id: 1,
     slug: 'mamedova-aynur-rasimovna',

@@ -53,13 +53,11 @@ export default async function ServicePage({ params }) {
     { label: service.name, href: null },
   ];
 
-  return (    
+  return (
     <>
       <Breadcrumbs items={breadcrumbs}/>
-      <div className='wrapper'>
-        <ServiceProfile service={service} />
-        <PriceList prices={prices} />
-      </div>
+      <ServiceProfile service={service} />
+      <PriceList prices={prices} />
     </>
   )
 }

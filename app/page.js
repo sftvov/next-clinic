@@ -9,8 +9,8 @@ export default function Home() {
   return(
     <>
       <Breadcrumbs items={breadcrumbs}/>
-      <div className="wrapper">
-        <div className="section">
+      <section className="section">
+        <div className="container">
           <ul className='flex flex-col items-start'>
             <li>
               <Link
@@ -30,7 +30,7 @@ export default function Home() {
             </li>
           </ul>
         </div>
-      </div>
+      </section>
     </>
   )
 }

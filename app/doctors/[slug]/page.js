@@ -63,10 +63,8 @@ export default async function DoctorPage({ params }) {
   return (
     <>
       <Breadcrumbs items={breadcrumbs}/>
-      <div className='wrapper'>
-        <DoctorProfile doctor={doctor} />
-        <PriceList prices={prices} />
-      </div>
+      <DoctorProfile doctor={doctor} />
+      <PriceList prices={prices} />
     </>
   );
 }

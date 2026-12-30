@@ -1,6 +1,7 @@
 import './globals.css';
 import { Inter, Roboto, Montserrat } from 'next/font/google';
 import Header from '@/layouts/Header';
+import Footer from '@/layouts/Footer';
 import { siteUrl, siteName, siteDescription } from '@/lib/site';
 
 const inter = Inter({
@@ -41,8 +42,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ru">
       <body>
-        <Header />
-        {children}
+        <div className="wrapper">
+          <Header />
+          <main className="page">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

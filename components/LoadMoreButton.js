@@ -4,7 +4,7 @@ export default function LoadMoreButton({ onLoadMore, step, total, visible, loadi
   if (visible >= total) return null;
 
   return (
-    <div className="flex justify-center mt-4 md:mt-8">
+    <div className="flex justify-center">
       <button
         onClick={() => onLoadMore(step)}
         disabled={loading}

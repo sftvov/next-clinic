@@ -19,9 +19,7 @@ export default async function DoctorsPage() {
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <div className='wrapper'>
-        <DoctorsList initialDoctors={initialDoctors} total={total} />
-      </div>
+      <DoctorsList initialDoctors={initialDoctors} total={total} />
     </>
   );
 }

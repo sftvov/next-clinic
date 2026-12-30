@@ -18,10 +18,8 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <Breadcrumbs items={breadcrumbs}/>      
-      <div className='wrapper'>
-        <ServicesList initialServices={initialServices} total={total} />
-      </div>
+      <Breadcrumbs items={breadcrumbs}/>
+      <ServicesList initialServices={initialServices} total={total} />
     </>
   );
 }

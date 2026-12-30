@@ -26,28 +26,30 @@ export default async function SearchPage({ searchParams }) {
   const hasResults = doctorsTotal > 0 || servicesTotal > 0;
 
   return (
-    <div className="page">
-      <h1 className="t1 text-indigo mb-6">
-        Результаты поиска {query && `по запросу «${query}»`}
-      </h1>
+    <section className="section">
+      <div className="container">
+        <h1 className="t1 text-indigo mb-6">
+          Результаты поиска {query && `по запросу «${query}»`}
+        </h1>
 
-      {!query && (
-        <p className="p1 text-muted">Введите запрос для поиска</p>
-      )}
+        {!query && (
+          <p className="p1 text-muted">Введите запрос для поиска</p>
+        )}
 
-      {query && !hasResults && (
-        <p className="p1 text-muted">Ничего не найдено по запросу «{query}»</p>
-      )}
+        {query && !hasResults && (
+          <p className="p1 text-muted">Ничего не найдено по запросу «{query}»</p>
+        )}
 
-      {query && hasResults && (
-        <SearchResults
-          query={query}
-          initialDoctors={doctors}
-          doctorsTotal={doctorsTotal}
-          initialServices={services}
-          servicesTotal={servicesTotal}
-        />
-      )}
-    </div>
+        {query && hasResults && (
+          <SearchResults
+            query={query}
+            initialDoctors={doctors}
+            doctorsTotal={doctorsTotal}
+            initialServices={services}
+            servicesTotal={servicesTotal}
+          />
+        )}
+      </div>
+    </section>
   );
 }

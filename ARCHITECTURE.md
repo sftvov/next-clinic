@@ -36,7 +36,7 @@
 
 ```
 app/                     маршруты App Router и глобальные файлы
-  layout.js              корневой layout: шрифты, метаданные, Header
+  layout.js              корневой layout: шрифты, метаданные, оболочка (Header, main, Footer)
   page.js                главная
   globals.css            Tailwind v4 + дизайн-токены
   error.js               error boundary (клиентский)
@@ -61,7 +61,7 @@ views/                   составные блоки страниц (спис�
   DoctorsList.js, ServicesList.js, SearchResults.js, DoctorProfile.js, ServiceProfile.js,
   PriceList.js, SqlQuery.js
 layouts/                 каркас страницы
-  Header.js, Breadcrumbs.js
+  Header.js, Footer.js, Breadcrumbs.js
 lib/                     слой данных
   db.js                  единое соединение с SQLite
   validation.js          нормализация и валидация входных данных
@@ -186,8 +186,10 @@ dev.db                   SQLite-база (коммитится, данные т�
   [`views/ServiceProfile.js`](views/ServiceProfile.js:1). Прайс-таблица вынесена в общий
   [`views/PriceList.js`](views/PriceList.js:1) и переиспользуется обоими профилями, поэтому разметка
   прайса между врачом и услугой больше не дублируется.
-- **Навигация**: [`layouts/Header.js`](layouts/Header.js:1) (логотип, меню, поиск),
-  [`layouts/Breadcrumbs.js`](layouts/Breadcrumbs.js:1) + [`components/BreadcrumbsItems.js`](components/BreadcrumbsItems.js:1).
+- **Навигация и каркас**: [`layouts/Header.js`](layouts/Header.js:1) (логотип, меню, поиск) и
+  [`layouts/Footer.js`](layouts/Footer.js:1) собираются в оболочку `.wrapper` в корневом
+  [`app/layout.js`](app/layout.js:1). Хлебные крошки — [`layouts/Breadcrumbs.js`](layouts/Breadcrumbs.js:1)
+  + [`components/BreadcrumbsItems.js`](components/BreadcrumbsItems.js:1).
 - **Поиск**: [`components/Search.js`](components/Search.js:1) — клиентская форма, ведущая на
   `/search?q=…`; результаты рендерит [`views/SearchResults.js`](views/SearchResults.js:1) —
   клиентский компонент с двумя секциями (врачи и услуги) и раздельной догрузкой через
@@ -216,10 +218,20 @@ dev.db                   SQLite-база (коммитится, данные т�
   `--color-muted` (вторичный текст), `--color-faint` (разделители), `--color-surface`
   (приглушённая поверхность) и `--color-line` (границы). Утилиты `gray-*` в разметке не используются.
 - Типографические классы `.t1/.t2/.t3`, `.p1/.p2/.p3`, `.a1`, `.btn`, `.btn-solid` и layout-классы
-  `.wrapper`, `.section`, `.page`, `.link`.
-- Каркас страниц унифицирован: контентные страницы собираются из `.wrapper` (вертикальный ритм)
-  и `.section` (центрированный контейнер), а страницы без хлебных крошек (`/search`, 404, error,
-  loading) используют единый класс `.page` (контейнер с вертикальными отступами).
+  `.wrapper`, `.page`, `.section`, `.container`, `.link`.
+- Каркас страниц приведён к единой схеме из четырёх layout-классов:
+  - `.wrapper` — оболочка всего сайта (`flex flex-col w-full min-h-screen`): сверху вниз в ней
+    идут `Header`, `main` и `Footer`; собирается один раз в [`app/layout.js`](app/layout.js:1);
+  - `.page` — сам `main` (`w-full flex-1`), растягивается на всю высоту оболочки, поэтому футер
+    прижат к низу;
+  - `.section` — обёртка каждого View и самостоятельного блока страницы, задаёт единые
+    вертикальные отступы (`w-full my-10`);
+  - `.container` — ограничивает и центрирует ширину контента внутри секций (`mx-auto px-4`;
+    сам класс `container` совпадает со встроенной утилитой Tailwind, которая добавляет
+    `max-width` по брейкпоинтам).
+- Страницы больше не оборачивают контент в `.wrapper` (это делает корневой layout) и не
+  дублируют `.page`: контентные страницы возвращают хлебные крошки и View, а страницы без
+  крошек (`/search`, 404, error, loading) — секцию с контейнером.
 
 ## SEO и метаданные
 

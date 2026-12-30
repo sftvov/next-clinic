@@ -82,17 +82,25 @@ body {
 }
 
 @layer components {
+  body, html {
+    @apply h-screen;
+}
+
   .wrapper {
-    @apply flex flex-col gap-8 md:gap-16 w-full pb-8 md:pb-16;
-  }
-  .section {
-    @apply container mx-auto px-4;
+    @apply flex flex-col w-full min-h-screen;
   }
   .page {
-    @apply container mx-auto px-4 py-8 md:py-16;
+    @apply w-full flex-1;
   }
+  .section {
+    @apply w-full my-10;
+  }
+  .container {
+    @apply mx-auto px-4;
+  }
+
   .link {
-    @apply duration-300;
+    @apply duration-300 transition-colors;
     color: var(--color-ruby);
     &:focus-visible {
       color: var(--color-burgundy);

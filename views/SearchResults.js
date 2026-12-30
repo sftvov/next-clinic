@@ -48,10 +48,10 @@ export default function SearchResults({
   };
 
   return (
-    <>
+    <div className="flex flex-col gap-16">
       {doctorsTotal > 0 && (
-        <div className="mb-12">
-          <h2 className="t2 text-indigo mb-4">Врачи ({doctorsTotal})</h2>
+        <div className="flex flex-col gap-8">
+          <h2 className="t2 text-indigo">Врачи ({doctorsTotal})</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 md:gap-4">
             {doctors.map((doctor) => (
               <DoctorCard key={doctor.id} doctor={doctor} query={query} />
@@ -68,8 +68,8 @@ export default function SearchResults({
       )}
 
       {servicesTotal > 0 && (
-        <div>
-          <h2 className="t2 text-indigo mb-4">Услуги ({servicesTotal})</h2>
+        <div className="flex flex-col gap-8">
+          <h2 className="t2 text-indigo">Услуги ({servicesTotal})</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-4">
             {services.map((service) => (
               <ServiceCard key={service.id} service={service} query={query} />
@@ -84,6 +84,6 @@ export default function SearchResults({
           />
         </div>
       )}
-    </>
+    </div>
   );
 }

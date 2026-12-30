@@ -39,9 +39,13 @@
 
 ### Стили и вёрстка
 
-- **Переходы не работают.** `duration-300` стоит без свойства `transition-*` в `layouts/Header.js`
-  и `components/DoctorCard.js`, а `.btn-solid` — без `transition-colors`, поэтому hover-анимации
-  фактически мгновенные.
+- **Переходы работают (правка).** Ранее здесь было сказано, что `duration-300` без `transition-*`
+  даёт мгновенные hover-анимации — это **неверно**. `transition-property` в CSS по умолчанию
+  равен `all`, а `duration-300` задаёт `transition-duration: 300ms`, поэтому в `layouts/Header.js`
+  и `components/DoctorCard.js` анимации работают. Единственный нюанс — переход применяется ко
+  *всем* анимируемым свойствам, а не только к цвету; для явности/производительности можно
+  добавить `transition-colors` в `layouts/Header.js`, `components/DoctorCard.js` и `.btn-solid`.
+  Это не баг, а опциональное улучшение.
 - **Кнопки разного вида.** В `app/not-found.js` и `app/error.js` используется `btn-solid` без `btn`
   (нет заголовочного шрифта, uppercase и tracking), тогда как везде — `btn-solid btn`.
 - **Баг с фоном.** В `views/DoctorProfile.js` связка `bg-white/80` + `sm:bg-none` не убирает фон

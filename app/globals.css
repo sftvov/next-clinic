@@ -89,7 +89,7 @@ body {
     @apply container min-w-xs mx-auto px-4;
   }
   .link {
-    @apply transition-colors duration-300;
+    @apply duration-300;
     color: var(--color-ruby);
     &:focus-visible {
       color: var(--color-burgundy);

@@ -1,17 +1,7 @@
 'use server';
 
-import Database from 'better-sqlite3';
-import path from 'path';
+import { getServices as queryServices } from '@/lib/repositories/services';
 
 export async function getServices(offset, limit) {
-  const db = new Database(path.join(process.cwd(), 'dev.db'));
-
-  const services = db.prepare(`
-    SELECT * FROM services
-    LIMIT ? OFFSET ?
-  `).all(limit, offset);
-
-  db.close();
-
-  return services;
+  return queryServices({ offset, limit });
 }

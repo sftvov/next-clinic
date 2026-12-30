@@ -1,63 +1,15 @@
-import Database from 'better-sqlite3';
-import path from 'path';
-import { Link } from 'next-view-transitions';
 import DoctorCard from '@/components/DoctorCard';
 import ServiceCard from '@/components/ServiceCard';
+import { searchDoctors } from '@/lib/repositories/doctors';
+import { searchServices } from '@/lib/repositories/services';
 
 export default async function SearchPage({ searchParams }) {
   // Если searchParams нет — используем пустой объект
   const params = await searchParams || {};
   const query = params.q?.trim() || '';
 
-  const db = new Database(path.join(process.cwd(), 'dev.db'));
-
-  // Поиск врачей
-  const doctors = db.prepare(`
-    SELECT 
-      d.id,
-      d.name,
-      d.slug,
-      d.career_start_year,
-      (
-        SELECT GROUP_CONCAT(name, ' • ')
-        FROM (
-          SELECT DISTINCT s.name
-          FROM doctor_specialties ds
-          JOIN specialties s ON ds.specialty_id = s.id
-          WHERE ds.doctor_id = d.id
-        )
-      ) AS specialties,
-      (
-        SELECT MIN(p.price)
-        FROM doctor_specialties ds
-        JOIN specialty_prices sp ON ds.specialty_id = sp.specialty_id
-        JOIN prices p ON sp.price_id = p.id
-        WHERE ds.doctor_id = d.id
-      ) AS price_from
-    FROM doctors d
-    WHERE d.name LIKE '%' || ? || '%'
-    ORDER BY d.id
-  `).all(query);
-
-  // Поиск услуг
-  const services = db.prepare(`
-    SELECT 
-      s.id,
-      s.name,
-      s.slug,
-      s.description,
-      (
-        SELECT MIN(p.price)
-        FROM service_prices sp
-        JOIN prices p ON sp.price_id = p.id
-        WHERE sp.service_id = s.id
-      ) AS price_from
-    FROM services s
-    WHERE s.name LIKE '%' || ? || '%'
-    ORDER BY s.id
-  `).all(query);
-
-  db.close();
+  const doctors = query ? searchDoctors(query) : [];
+  const services = query ? searchServices(query) : [];
 
   const hasResults = doctors.length > 0 || services.length > 0;
 

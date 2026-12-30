@@ -1,15 +1,10 @@
-import Database from 'better-sqlite3';
-import path from 'path';
 import Breadcrumbs from '@/layouts/Breadcrumbs';
 import ServicesList from '@/views/ServicesList';
+import { getServices, countServices } from '@/lib/repositories/services';
 
 export default async function ServicesPage() {
-  const db = new Database(path.join(process.cwd(), 'dev.db'));
-
-  const initialServices = db.prepare('SELECT * FROM services LIMIT 12').all();
-  const { total } = db.prepare('SELECT COUNT(*) as total FROM services').get();
-
-  db.close();
+  const initialServices = getServices({ limit: 12 });
+  const total = countServices();
 
   const breadcrumbs = [
     { label: 'Главная', href: '/' },

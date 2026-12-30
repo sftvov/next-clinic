@@ -19,7 +19,17 @@
   синхронно внутри `useEffect`: `step` вычисляется через `useSyncExternalStore` (без
   состояния и без SSR-рассинхрона), а «догрузка для широких экранов» обновляет состояние
   асинхронно и защищена `ref`-флагом. `npm run lint` завершается с кодом 0 (остались
-  только warning'и про `<img>` — см. п. 10).
+  только warning'и про `<img>` — см. п. 6).
+- **Доступ к БД вынесен в единый слой, SQL дедуплицирован.** Появился `lib/db.js`:
+  соединение с SQLite создаётся один раз и кэшируется в `globalThis` (в dev это защищает
+  от повторного открытия дескриптора при HMR), путь к БД берётся из переменной окружения
+  `DATABASE_PATH` (по умолчанию — `dev.db`). Запросы собраны в репозитории
+  `lib/repositories/doctors.js` и `lib/repositories/services.js`. Страницы
+  (`app/doctors/page.js`, `app/doctors/[slug]/page.js`, `app/services/page.js`,
+  `app/services/[slug]/page.js`, `app/search/page.js`), server-actions
+  (`app/doctors/actions/getDoctors.js`, `app/services/actions/getServices.js`) и
+  `app/sql-test/page.js` больше не открывают/закрывают БД и не дублируют «большой» SQL.
+  `npm run build` собирает все 86 страниц, `npm run lint` — без ошибок.
 
 ## 🔴 Критичные проблемы (ломают работу прямо сейчас)
 
@@ -34,30 +44,13 @@
 
 ## 🟠 Проблемы архитектуры / продакшена
 
-**3. Открытие/закрытие БД на каждый запрос**
-
-`new Database(...)` + `db.close()` повторяется в каждой странице и экшене:
-`app/services/page.js`, `app/services/[slug]/page.js`, `app/doctors/page.js`,
-`app/search/page.js`, в обоих `actions/*.js`. Нет единого модуля доступа к данным,
-нет повторного использования соединения, нет кэша. Стоит вынести в `lib/db.js`.
-
-**4. `better-sqlite3` + `generateStaticParams` = проблемы деплоя**
+**3. `better-sqlite3` + `generateStaticParams` = проблемы деплоя**
 
 `app/services/[slug]/page.js` и `app/doctors/[slug]/page.js` читают SQLite **на этапе сборки**.
 На Vercel (бессерверная среда) нативный модуль и файловая БД работают плохо, а страницы
 становятся статикой — новые записи в БД не появятся без ребилда.
 
-**5. Хардкод пути к БД**
-
-`path.join(process.cwd(), 'dev.db')` продублирован везде. Нужен конфиг/переменная окружения.
-
-**6. Дублирование SQL**
-
-Огромный запрос «врачи со специальностями и ценами» скопирован минимум в 4 местах:
-`app/doctors/page.js`, `app/doctors/actions/getDoctors.js`, `app/search/page.js`,
-`app/doctors/[slug]/page.js`. Нужно вынести в общий репозиторий/слой запросов.
-
-**7. Нет валидации, обработки ошибок, loading/error UI**
+**4. Нет валидации, обработки ошибок, loading/error UI**
 
 Нет `error.js`, `loading.js`, `not-found.js`. Несуществующий slug возвращает голый
 `<div>Услуга не найдена</div>` без вёрстки (`app/services/[slug]/page.js`).
@@ -65,25 +58,25 @@
 
 ## 🟡 SEO и качество
 
-**8. Нет никаких метаданных.**
+**5. Нет никаких метаданных.**
 
 В `app/layout.js` отсутствует `export const metadata` (title, description, openGraph).
 Для клиники это критично. Нет `metadata` в страницах-профилях (врач/услуга),
 нет `sitemap.js`, `robots.js`, canonical.
 
-**9. Производительность картинок.**
+**6. Производительность картинок.**
 
 Везде `<img>` вместо `next/image` (5 warning'ов ESLint), при этом **всем** карточкам
 проставлены `loading="eager"` + `fetchPriority="high"`
 (`components/DoctorCard.js`, `components/ServiceCard.js`) — это вредит LCP, а не помогает.
 
-**10. Незавершённый поиск.**
+**7. Незавершённый поиск.**
 
 `app/search/page.js` — `LIKE '%...%'` без экранирования `%`/`_`, без пагинации,
 без подсветки; ищет только по `name`, не по специальностям/коду. Плюс `ORDER BY d.id`
 вместо релевантности.
 
-**11. Отладочная страница в продакшене.**
+**8. Отладочная страница в продакшене.**
 
 `app/sql-test/page.js` — «🧪 SQL Тестирование» с дампами таблиц, доступна всем.
 Нужно удалить или закрыть.
@@ -102,7 +95,6 @@
 
 ## Приоритеты, что чинить первым
 
-1. Вынести доступ к БД в `lib/db.js` и общие запросы в слой данных.
-2. Добавить `metadata`, `not-found`, `error`, 404-статусы.
-3. Починить CSS view-transitions и опечатку `cursor-pointer`.
-4. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).
+1. Добавить `metadata`, `not-found`, `error`, 404-статусы.
+2. Починить CSS view-transitions и опечатку `cursor-pointer`.
+3. Удалить `sql-test`, добавить SEO (`sitemap`/`robots`).

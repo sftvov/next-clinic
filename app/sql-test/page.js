@@ -1,9 +1,8 @@
-import Database from 'better-sqlite3';
-import path from 'path';
 import SqlQuery from '@/views/SqlQuery';
+import { getDb } from '@/lib/db';
 
 export default async function SqlTestPage() {
-  const db = new Database(path.join(process.cwd(), 'dev.db'));
+  const db = getDb();
 
   // ============================================
   // 1. Врачи со специальностями и ценами
@@ -101,8 +100,6 @@ export default async function SqlTestPage() {
     LIMIT 10
   `;
   const priceFromDoctors = db.prepare(priceFromDoctorsQuery).all();
-
-  db.close();
 
   return (
     <div className="section">

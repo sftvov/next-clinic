@@ -37,6 +37,30 @@
 - `eslint.config.mjs` — дефолт, нет строгих правил.
 - Нет тестов, нет CI-конфига.
 
+### Стили и вёрстка
+
+- **Переходы не работают.** `duration-300` стоит без свойства `transition-*` в `layouts/Header.js`
+  и `components/DoctorCard.js`, а `.btn-solid` — без `transition-colors`, поэтому hover-анимации
+  фактически мгновенные.
+- **Кнопки разного вида.** В `app/not-found.js` и `app/error.js` используется `btn-solid` без `btn`
+  (нет заголовочного шрифта, uppercase и tracking), тогда как везде — `btn-solid btn`.
+- **Баг с фоном.** В `views/DoctorProfile.js` связка `bg-white/80` + `sm:bg-none` не убирает фон
+  на широких экранах (`bg-none` сбрасывает только `background-image`) — нужен `sm:bg-transparent`.
+- **Уровни заголовков не согласованы.** Название карточки врача — `<h2>` (`components/DoctorCard.js`),
+  карточки услуги — `<h3>` (`components/ServiceCard.js`) при одинаковом `<h1>` списка.
+- **Инлайн-типографика вместо классов.** `text-xl font-semibold` («О враче» в `views/DoctorProfile.js`),
+  `text-sm` в `views/SqlQuery.js` — мимо шкалы `.t*`/`.p*`.
+- **Разные обёртки страниц.** Списки используют `wrapper` + `section`, а поиск, 404, error и loading —
+  сразу `section py-8`/`py-16`. Стоит свести к одному layout-классу.
+- **Разное центрирование.** Заголовок списка врачей центрируется `text-center`, услуг —
+  `flex justify-center`, прайса — никак; кнопка LoadMore у врачей центрируется сеткой,
+  у услуг — `translate-x-[calc(...)]`.
+- **Стили ссылок не унифицированы.** Класс `.link` сосуществует с ручными
+  `text-ruby hover:text-burgundy transition-colors` (`components/BreadcrumbsItems.js`)
+  и `text-indigo hover:text-ruby` (логотип в `layouts/Header.js`).
+- **`.section`.** В `app/globals.css` используется `min-w-xs` — похоже на ошибку (нужно `max-w-*`).
+- **`PriceList`.** Заголовок `<h2>` берёт класс `t1` — размер заголовка всей страницы.
+
 ## Приоритеты, что чинить первым
 
 1. Доработать поиск: пагинация, поиск по специальностям/коду, сортировка по релевантности

@@ -1,22 +1,41 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { getDoctors } from '@/app/doctors/actions/getDoctors';
 import DoctorCard from '@/components/DoctorCard';
 import LoadMoreButton from '@/components/LoadMoreButton';
+
+const WIDE_WIDTH = 1280;
+
+function subscribeToResize(callback) {
+  window.addEventListener('resize', callback);
+  return () => window.removeEventListener('resize', callback);
+}
+
+function getWindowWidth() {
+  return window.innerWidth;
+}
+
+// На сервере ширина неизвестна — считаем узким экраном, чтобы не было рассинхрона гидратации.
+function getServerWidth() {
+  return 0;
+}
 
 export default function DoctorsList({ initialDoctors, total }) {
   const [doctors, setDoctors] = useState(initialDoctors);
   const [visible, setVisible] = useState(initialDoctors.length);
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState(12);
+  const autoLoaded = useRef(false);
 
-  const loadMore = async (step) => {
+  const width = useSyncExternalStore(subscribeToResize, getWindowWidth, getServerWidth);
+  const step = width >= WIDE_WIDTH ? 15 : 12;
+
+  const loadMore = async (count) => {
     setLoading(true);
     try {
-      const newDoctors = await getDoctors(visible, step);
-      setDoctors([...doctors, ...newDoctors]);
-      setVisible(visible + newDoctors.length);
+      const newDoctors = await getDoctors(visible, count);
+      setDoctors((prev) => [...prev, ...newDoctors]);
+      setVisible((prev) => prev + newDoctors.length);
     } catch (error) {
       console.error('Ошибка загрузки:', error);
     } finally {
@@ -24,18 +43,21 @@ export default function DoctorsList({ initialDoctors, total }) {
     }
   };
 
-  useEffect(() => {    
-    if (typeof window === 'undefined') return;
-    if (window.innerWidth >= 1280 && visible === initialDoctors.length) {
-      loadMore(3);
-    }
-    const getStep = () => {
-      const width = window.innerWidth;
-      if (width >= 1280) return 15;
-      return 12;
+  useEffect(() => {
+    if (width < WIDE_WIDTH || autoLoaded.current) return;
+    autoLoaded.current = true;
+    let cancelled = false;
+    getDoctors(visible, 3)
+      .then((newDoctors) => {
+        if (cancelled) return;
+        setDoctors((prev) => [...prev, ...newDoctors]);
+        setVisible((prev) => prev + newDoctors.length);
+      })
+      .catch((error) => console.error('Ошибка догрузки:', error));
+    return () => {
+      cancelled = true;
     };
-    setStep(getStep());
-  }, []);
+  }, [width, visible]);
 
   return (
     <section className="section">

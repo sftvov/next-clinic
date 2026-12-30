@@ -21,7 +21,7 @@ export default function Search() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Поиск..."
-        className="cursor:pointer p2 px-4 py-2 rounded-lg border border-gray-200 focus:border-ruby focus:outline-none"
+        className="p2 px-4 py-2 rounded-lg border border-gray-200 focus:border-ruby focus:outline-none"
       />
       <button
         type="submit"
